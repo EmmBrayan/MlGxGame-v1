@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import SearchBar from "@/components/SearchBar";
 
 // Le menu : une entrée peut avoir un sous-menu ("children")
 const links = [
@@ -89,29 +90,6 @@ export default function Header() {
           </div>
           
           <SearchBar />
-
-          <form
-            role="search"
-            onSubmit={(e) => e.preventDefault()}
-            className="relative order-3 w-full md:order-none md:mx-auto md:w-auto md:max-w-md md:flex-1"
-          >
-            <svg
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/40"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              type="search"
-              placeholder="Rechercher un jeu..."
-              className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm outline-none transition placeholder:text-foreground/40 focus:border-accent"
-            />
-          </form>
 
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Link
