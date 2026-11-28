@@ -87,6 +87,8 @@ export default function Header() {
               MLG<span className="text-accent">x</span>Game
             </Link>
           </div>
+          
+          <SearchBar />
 
           <form
             role="search"
