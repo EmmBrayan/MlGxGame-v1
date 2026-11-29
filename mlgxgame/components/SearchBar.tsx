@@ -7,10 +7,6 @@ import { searchGames } from "@/lib/search";
 
 const MAX_RESULTS = 5; // nombre de jeux proposés dans la liste
 
-// Met en minuscules et enlève les accents : "Réflexion" devient "reflexion"
-const clean = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
 export default function SearchBar() {
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -18,13 +14,8 @@ export default function SearchBar() {
   const [open, setOpen] = useState(false); // la liste est-elle visible ?
 
   // On cherche dans le nom ET dans le genre
-  const term = clean(query);
-  const all =
-    term === ""
-      ? []
-      : games.filter(
-          (g) => clean(g.name).includes(term) || clean(g.genre).includes(term),
-        );
+    const term = query.trim();
+  const all = term === "" ? [] : searchGames(term);
   const results = all.slice(0, MAX_RESULTS);
 
   // Un toucher ailleurs sur la page ferme la liste
