@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { games } from "@/data/games";
+import { searchGames } from "@/lib/search";
 
 const MAX_RESULTS = 5; // nombre de jeux proposés dans la liste
 
