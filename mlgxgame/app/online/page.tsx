@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { games } from "@/data/games";
+import { getGames } from "@/lib/games";
 import PlatformPage from "@/components/PlatformPage";
 
 export const metadata: Metadata = {
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
     "Tous les jeux jouables directement dans ton navigateur, sans téléchargement.",
 };
 
-export default function OnlinePage() {
+export default async function OnlinePage() {
+  const games = await getGames();
   const list = games.filter((g) => g.type === "navigateur");
 
   return (
