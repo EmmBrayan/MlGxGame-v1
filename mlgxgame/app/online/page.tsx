@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getGames } from "@/lib/games";
+import PlatformPage from "@/components/PlatformPage";
 
 export const metadata: Metadata = {
   title: "Jeux en ligne gratuits - MLGxGame",
