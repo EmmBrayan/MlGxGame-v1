@@ -18,8 +18,8 @@ export async function getGames(): Promise<Game[]> {
   "use cache";
   cacheLife("minutes"); // Next.js garde la réponse quelques minutes
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.https://pkhbuopeelgzxfbjdrlv.supabase.co/rest/v1/;
+  const key = process.env.sb_publishable_e_jssPoLgOqQblREAu7XqQ_pXhDcr_Q;
   if (!url || !key) return localGames;
 
   try {
