@@ -76,18 +76,7 @@ export default function PlatformGames({ list }: { list: Game[] }) {
             Aucun jeu ne correspond à ces filtres.
           </p>
         ) : (
-          <RepeatingRows
-            items={filtered.map((game) => (
-              <GameCardDesign key={game.slug} game={game} className="flex" />
-            ))}
-            frames={ranked.map((game, i) => (
-              <MostPlayedFrame
-                key={game.slug}
-                game={game}
-                title={`Notre choix n°${i + 1}`}
-              />
-            ))}
-          />
+                <GameGrid games={filtered} featured={ranked} />
         )}
       </div>
     </>
