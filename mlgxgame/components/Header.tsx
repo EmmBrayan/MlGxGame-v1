@@ -10,7 +10,7 @@ import SearchBar from "@/components/SearchBar";
 const links = [
   { label: "Accueil", href: "/" },
   {
-    label: "games",
+    label: "Games",
     href: "/online",
     children: [
       { label: "En ligne", href: "/online" },
