@@ -1,8 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import GameCardDesign from "@/components/GameCardDesign";
-import RepeatingRows from "@/components/RepeatingRows";
+import GameGrid from "@/components/GameGrid";
 import { games } from "@/data/games";
 
 // Met en minuscules et enlève les accents : "Réflexion" devient "reflexion"
@@ -41,12 +40,7 @@ export default function SearchResults() {
 
       {results.length > 0 && (
         <div className="mt-6">
-          <RepeatingRows
-            items={results.map((game) => (
-              <GameCardDesign key={game.slug} game={game} className="flex" />
-            ))}
-            frames={[]}
-          />
+            <GameGrid games={results} featured={[]} />
         </div>
       )}
     </>
