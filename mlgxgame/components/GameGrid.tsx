@@ -29,7 +29,7 @@ export default function GameGrid({ games, featured }: Props) {
   const rowCount = Math.ceil(games.length / COLUMNS);
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <div className="mx-auto w-full max-w-2xl">
       {Array.from({ length: rowCount }, (_, r) => {
         const rowGames = games.slice(r * COLUMNS, (r + 1) * COLUMNS);
         const showDetail =
