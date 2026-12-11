@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import GameCardDesign from "@/components/GameCardDesign";
-import MostPlayedFrame from "@/components/MostPlayedFrame";
-import RepeatingRows from "@/components/RepeatingRows";
+import GameGrid from "@/components/GameGrid";
 import type { Game } from "@/data/games";
 
 type Price = "tous" | "gratuit" | "payant";
