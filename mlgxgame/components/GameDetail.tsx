@@ -11,60 +11,67 @@ export default function GameDetail({ game, onClose }: Props) {
   const isBrowser = game.type === "navigateur";
 
   return (
-    <section className="relative flex scroll-mt-20 overflow-hidden rounded-2xl border border-accent/40 bg-card">
+    <section className="relative flex scroll-mt-20 overflow-hidden rounded-2xl border border-accent/30 bg-card">
+      {/* Une lueur violette à droite, comme le logo de l'accueil : pas de bord visible */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-6 top-1/2 h-28 w-28 -translate-y-1/2 rounded-full bg-accent/30 blur-3xl sm:h-40 sm:w-40"
+      />
+
       {/* Le texte à gauche */}
-      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:p-6">
+      <div className="relative flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:gap-2 sm:p-4">
         <div>
-          <h2 className="text-lg font-bold sm:text-2xl">{game.name}</h2>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-foreground/60">
+          <h2 className="truncate text-sm font-bold sm:text-lg">{game.name}</h2>
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] text-foreground/60 sm:text-xs">
             <span>{game.genre}</span>
             <span>·</span>
-            <span>{isBrowser ? "Dans le navigateur" : "À télécharger"}</span>
+            <span>{isBrowser ? "En ligne" : "À télécharger"}</span>
             {game.price && (
               <>
                 <span>·</span>
                 <span>{game.price === "gratuit" ? "Gratuit" : "Payant"}</span>
               </>
             )}
+            {game.platforms && <PlatformBadges platforms={game.platforms} />}
           </div>
-          {game.platforms && (
-            <div className="mt-2 flex flex-wrap items-center gap-1">
-              <PlatformBadges platforms={game.platforms} />
-            </div>
-          )}
         </div>
 
-        <p className="text-sm text-foreground/75 sm:text-base">
+        <p className="text-[11px] leading-relaxed text-foreground/70 sm:text-sm">
           {game.description}
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+        <div className="mt-1 flex flex-wrap items-center gap-2">
           {/* Le vrai lien viendra avec la colonne "url" dans Supabase */}
           <button
             type="button"
             disabled
             title="Bientôt disponible"
-            className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white opacity-60"
+            className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white opacity-60 sm:text-xs"
           >
             {isBrowser ? "Jouer" : "Télécharger"}
           </button>
           <Link
             href={`/games/${game.slug}`}
-            className="rounded-xl border border-border px-4 py-2.5 text-sm font-medium text-foreground/80 transition hover:border-accent hover:text-accent"
+            className="rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-medium text-foreground/80 transition hover:border-accent hover:text-accent sm:text-xs"
           >
             Voir la page
           </Link>
         </div>
       </div>
 
-      {/* L'image à droite (pour l'instant : la première lettre) */}
-      <div className="relative flex w-28 shrink-0 items-center justify-center bg-accent/10 text-5xl font-bold text-accent/70 sm:w-64 sm:text-8xl">
-        {game.name.charAt(0)}
+      {/* L'image à droite : pour l'instant la lettre en contour, sans cadre */}
+      <div className="relative flex w-20 shrink-0 items-center justify-center sm:w-28">
+        <span
+          aria-hidden="true"
+          className="text-6xl font-black text-transparent [-webkit-text-stroke:1.5px_var(--accent)] sm:text-8xl"
+        >
+          {game.name.charAt(0)}
+        </span>
         <button
           type="button"
           aria-label="Fermer"
           onClick={onClose}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-background/80 text-foreground/70 transition hover:text-accent"
+          className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full text-xs text-foreground/60 transition hover:text-accent"
         >
           ✕
         </button>
