@@ -17,7 +17,7 @@ type Props = {
 };
 
 export default function ContinuePlaying({
-  list = browserGames,
+  list,
   title = "Pour toi",
   moreHref = "/online",
 }: Props) {
