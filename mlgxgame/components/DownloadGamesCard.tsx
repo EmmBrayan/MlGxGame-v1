@@ -1,10 +1,10 @@
 import GamesColumn from "@/components/GamesColumn";
 import ContinuePlaying from "@/components/ContinuePlaying";
-import { games } from "@/data/games";
+import { getGames } from "@/lib/games";
 
-const downloads = games.filter((g) => g.type === "telechargement");
-
-export default function DownloadGamesCard() {
+export default async function DownloadGamesCard() {
+  const games = await getGames();
+  const downloads = games.filter((g) => g.type === "telechargement");
   const pcGames = downloads.filter((g) => g.platforms?.includes("pc"));
   const androidGames = downloads.filter((g) => g.platforms?.includes("android"));
 
