@@ -2,24 +2,14 @@
 
 import { useSearchParams } from "next/navigation";
 import GameGrid from "@/components/GameGrid";
-import { games } from "@/data/games";
+import type { Game } from "@/data/games";
+import { searchGames } from "@/lib/search";
 
-// Met en minuscules et enlève les accents : "Réflexion" devient "reflexion"
-const clean = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-
-export default function SearchResults() {
+export default function SearchResults({ games }: { games: Game[] }) {
   // Le mot cherché, lu dans l'adresse : /recherche?q=puzzle
   const q = useSearchParams().get("q") ?? "";
-  const term = clean(q);
-
-  // On cherche dans le nom ET dans le genre
-  const results =
-    term === ""
-      ? []
-      : games.filter(
-          (g) => clean(g.name).includes(term) || clean(g.genre).includes(term),
-        );
+  const term = q.trim();
+  const results = term === "" ? [] : searchGames(term, games);
 
   return (
     <>
@@ -40,7 +30,7 @@ export default function SearchResults() {
 
       {results.length > 0 && (
         <div className="mt-6">
-            <GameGrid games={results} featured={[]} />
+          <GameGrid games={results} featured={[]} />
         </div>
       )}
     </>
