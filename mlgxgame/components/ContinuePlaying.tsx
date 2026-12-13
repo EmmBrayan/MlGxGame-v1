@@ -10,10 +10,17 @@ import LastCard from "@/components/LastCard";
 
 const MAX = 12;
 
-// Valeurs par défaut : la section "Joue maintenant" n'a rien à changer.
-const browserGames = games.filter((g) => g.type === "navigateur");
-
 type Props = {
+  list: Game[]; // les jeux parmi lesquels choisir
+  title?: string;
+  moreHref?: string;
+};
+
+export default function ContinuePlaying({
+  list,
+  title = "Pour toi",
+  moreHref = "/online",
+}: Props) {
   list?: Game[];
   title?: string;
   moreHref?: string;
