@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import SearchBar from "@/components/SearchBar";
+import type { Game } from "@/data/games";
 
 // Le menu : une entrée peut avoir un sous-menu ("children")
 const links = [
@@ -48,7 +49,7 @@ const iconButton =
 const itemBase =
   "flex w-full items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition";
 
-export default function Header() {
+export default function Header({ games }: { games: Game[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false); // le menu est-il ouvert ?
   const [gamesOpen, setGamesOpen] = useState(false); // le sous-menu "games" est-il ouvert ?
@@ -89,7 +90,7 @@ export default function Header() {
             </Link>
           </div>
           
-          <SearchBar />
+          <SearchBar games={games} />
 
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Link
