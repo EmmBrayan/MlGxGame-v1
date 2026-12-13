@@ -11,7 +11,7 @@ import LastCard from "@/components/LastCard";
 const MAX = 12;
 
 type Props = {  
-  list?: Game[];
+  list: Game[];
   title?: string;
   moreHref?: string;
 };
