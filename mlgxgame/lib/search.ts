@@ -1,4 +1,4 @@
-import { games, type Game } from "@/data/games";
+import type { Game } from "@/data/games";
 
 // Minuscules + sans accents, puis découpé en mots : "Télécharger PC" donne ["telecharger", "pc"]
 const words = (s: string) =>
@@ -38,7 +38,7 @@ function keywords(g: Game): string[] {
 }
 
 // Retourne les jeux qui correspondent à TOUS les mots tapés
-export function searchGames(query: string): Game[] {
+export function searchGames(query: string, games: Game[]): Game[] {
   const wanted = words(query)
     .map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w)) // "jeux" / "downloads" : pluriel enlevé
     .filter((w) => !IGNORED.has(w));
