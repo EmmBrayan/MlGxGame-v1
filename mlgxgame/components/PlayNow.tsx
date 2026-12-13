@@ -1,7 +1,8 @@
 import Link from "next/link";
 import ContinuePlaying from "@/components/ContinuePlaying";
 import GamesScroller from "@/components/GamesScroller";
-import { games, type Game } from "@/data/games";
+import { getGames } from "@/lib/games";
+import type { Game } from "@/data/games";
 
 // L'élément en plus, visible seulement sur grand écran (dès 1024 px)
 function Featured({ game }: { game: Game }) {
@@ -25,7 +26,8 @@ function Featured({ game }: { game: Game }) {
         );
 }
 
-export default function PlayNow() {
+export default async function PlayNow() {
+        const games = await getGames();
         const browserGames = games.filter((g) => g.type === "navigateur");
         const tiles = browserGames.slice(0, 4);
         const featured = browserGames[0]; // change le numéro pour mettre un autre jeu à la une
@@ -60,7 +62,7 @@ export default function PlayNow() {
                                 {featured && <Featured game={featured} />}
                         </div>
 
-                        <ContinuePlaying />
+                     <ContinuePlaying list={browserGames} />
                 </section>
         );
 }
