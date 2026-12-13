@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { Game } from "@/data/games";
 import { searchGames } from "@/lib/search";
 
 const MAX_RESULTS = 5; // nombre de jeux proposés dans la liste
 
-export default function SearchBar() {
+export default function SearchBar({ games }: { games: Game[] }) {
   const router = useRouter();
   const boxRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(""); // ce que la personne a tapé
