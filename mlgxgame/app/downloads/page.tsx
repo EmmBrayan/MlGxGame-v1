@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { games } from "@/data/games";
+import { getGames } from "@/lib/games";
 import PlatformPage from "@/components/PlatformPage";
 
 export const metadata: Metadata = {
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
     "Tous les jeux à télécharger sur PC, Android et iPhone, gratuits ou payants, choisis pour s'amuser sainement.",
 };
 
-export default function DownloadsPage() {
+export default async function DownloadsPage() {
+  const games = await getGames();
   const list = games.filter((g) => g.type === "telechargement");
 
   return (
