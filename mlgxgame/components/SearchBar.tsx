@@ -16,7 +16,7 @@ export default function SearchBar({ games }: { games: Game[] }) {
 
   // On cherche dans le nom ET dans le genre
     const term = query.trim();
-  const all = term === "" ? [] : searchGames(term);
+     const all = term === "" ? [] : searchGames(term, games);
   const results = all.slice(0, MAX_RESULTS);
 
   // Un toucher ailleurs sur la page ferme la liste
