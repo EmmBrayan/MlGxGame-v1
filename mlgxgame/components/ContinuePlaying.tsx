@@ -10,17 +10,7 @@ import LastCard from "@/components/LastCard";
 
 const MAX = 12;
 
-type Props = {
-  list: Game[]; // les jeux parmi lesquels choisir
-  title?: string;
-  moreHref?: string;
-};
-
-export default function ContinuePlaying({
-  list,
-  title = "Pour toi",
-  moreHref = "/online",
-}: Props) {
+type Props = {  
   list?: Game[];
   title?: string;
   moreHref?: string;
