@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { games } from "@/data/games";
+import { getGames } from "@/lib/games";
 
 type Props = { params: Promise<{ slug: string }> };
 
 // Dit à Next.js quelles pages créer à l'avance : une par jeu
-export function generateStaticParams() {
+export async function generateStaticParams() {
+    const games = await getGames();
     return games.map((g) => ({ slug: g.slug }));
 }
 
 // Titre et description propres à chaque jeu (important pour Google)
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
+    const games = await getGames();
     const game = games.find((g) => g.slug === slug);
     if (!game) return {};
     return {
@@ -23,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function GamePage({ params }: Props) {
     const { slug } = await params; // le morceau de l'adresse : "agar-io"
+    const games = await getGames();
     const game = games.find((g) => g.slug === slug);
     if (!game) notFound(); // jeu inconnu : page 404
 
