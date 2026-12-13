@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { games, type Game } from "@/data/games";
+import type { Game } from "@/data/games";
 import { getRecent, addRecent } from "@/lib/recent";
 import { pickGames, type Suggestion } from "@/lib/recommend";
 import GameRow from "@/components/GameRow";
