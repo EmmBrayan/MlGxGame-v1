@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { games as localGames, type Game } from "@/data/games";
+import type { Game } from "@/data/games";
 
 // La forme d'une ligne dans Supabase
 type Row = {
@@ -13,24 +13,24 @@ type Row = {
   featured: boolean;
 };
 
-// Lit les jeux dans Supabase. Si ça échoue, on garde l'ancienne liste locale.
+// Lit les jeux dans Supabase. Si ça échoue, on renvoie une liste vide.
 export async function getGames(): Promise<Game[]> {
   "use cache";
   cacheLife("minutes"); // Next.js garde la réponse quelques minutes
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return localGames;
+  if (!url || !key) return [];
 
   try {
     const res = await fetch(
       `${url}/rest/v1/games?select=*&order=sort_order.asc`,
       { headers: { apikey: key } },
     );
-    if (!res.ok) return localGames;
+    if (!res.ok) return [];
 
     const rows = (await res.json()) as Row[];
-    if (!Array.isArray(rows) || rows.length === 0) return localGames;
+    if (!Array.isArray(rows)) return [];
 
     // On remet chaque ligne dans la forme "Game" que le site connaît
     return rows.map((r) => ({
@@ -44,6 +44,6 @@ export async function getGames(): Promise<Game[]> {
       featured: r.featured || undefined,
     }));
   } catch {
-    return localGames;
+    return [];
   }
 }
