@@ -22,7 +22,7 @@ export default async function RootLayout({
 
   return (
     <html lang="fr">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased pb-24 lg:pb-0 lg:pr-24`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased pb-20 lg:pb-0 lg:pr-24`}>
         <Header games={games} />
         <NavBar />
         {children}
