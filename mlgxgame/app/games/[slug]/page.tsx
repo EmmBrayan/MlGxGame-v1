@@ -8,6 +8,9 @@ type Props = { params: Promise<{ slug: string }> };
 // Dit à Next.js quelles pages créer à l'avance : une par jeu
 export async function generateStaticParams() {
     const games = await getGames();
+    // Next.js veut au moins une page : si Supabase ne répond pas, on en met une
+    // "vide" (elle affichera simplement une page 404)
+    if (games.length === 0) return [{ slug: "introuvable" }];
     return games.map((g) => ({ slug: g.slug }));
 }
 
