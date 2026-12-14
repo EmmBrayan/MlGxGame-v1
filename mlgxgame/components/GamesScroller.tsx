@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
+import GameTile from "@/components/GameTile";
 import type { Game } from "@/data/games";
 
 const SPEED = 40; // vitesse en pixels par seconde
@@ -87,15 +87,10 @@ export default function GamesScroller({ games }: { games: Game[] }) {
             {[0, 1, 2].flatMap((copy) =>
                 games.map((g) => (
                     <div key={`${copy}-${g.slug}`} className="h-full shrink-0 pr-2">
-                        <Link
-                            href={`/games/${g.slug}`}
-                            className="flex h-full w-24 flex-col overflow-hidden rounded-xl border border-border bg-background transition hover:border-accent sm:w-36 lg:w-52"
-                        >
-                            <div className="flex flex-1 items-center justify-center bg-accent/10 text-2xl font-bold text-accent/70">
-                                {g.name.charAt(0)}
-                            </div>
-                            <p className="truncate px-2 py-1.5 text-xs font-medium">{g.name}</p>
-                        </Link>
+                        <GameTile
+                            game={g}
+                            className="h-full w-24 sm:w-36 lg:w-52"
+                        />
                     </div>
                 )),
             )}
