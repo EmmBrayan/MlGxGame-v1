@@ -4,6 +4,8 @@ import Header from "@/components/Header";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import CookieBanner from "@/components/CookieBanner";
+import Analytics from "@/components/Analytics";
 import { getGames } from "@/lib/games";
 import { siteUrl } from "@/lib/site";
 
@@ -35,6 +37,8 @@ export default async function RootLayout({
         <NavBar />
         {children}
         <Footer />
+        <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );
