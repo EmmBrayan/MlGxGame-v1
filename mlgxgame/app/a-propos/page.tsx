@@ -12,18 +12,16 @@ export default function AboutPage() {
     <TextPage title="À propos de MLGxGame">
       <p>
         MLGxGame est un site de jeux pensé pour divertir sainement. Chaque jeu
-        est choisi à la main : le but est de s&apos;amuser, jamais de pousser
-        à la violence, à la drogue ou au sexe.
+        est choisi à la main : le but est juste de s&apos;amuser.
       </p>
 
       <h2>Ce que tu trouves ici</h2>
       <ul>
         <li>Des jeux en ligne, jouables directement dans ton navigateur</li>
         <li>
-          Des jeux à télécharger sur PC et Android : on t&apos;envoie vers la
-          boutique officielle
+          Des jeux à télécharger sur PC et Android et Ios.
         </li>
-        <li>Bientôt : des templates de sites web et une sélection de matériel gaming</li>
+        <li>Des templates de sites web et une sélection de matériel gaming</li>
       </ul>
 
       <h2>Notre indépendance</h2>
