@@ -19,11 +19,23 @@ export default function PrivacyPage() {
         informations MLGxGame utilise.
       </p>
 
-      <h2>Ce que nous collectons aujourd&apos;hui</h2>
+            <h2>Statistiques de visite (Google Analytics)</h2>
       <p>
-        MLGxGame ne demande ni compte, ni nom, ni mot de passe. Nous ne
-        vendons aucune donnée et nous n&apos;affichons pas de publicité
-        personnalisée.
+        Si tu cliques sur « Accepter » dans le bandeau, nous utilisons Google
+        Analytics pour savoir, de façon anonyme, combien de personnes visitent
+        le site et quelles pages sont les plus vues. Cela dépose des cookies
+        dans ton navigateur et envoie des données (pages vues, type
+        d&apos;appareil, pays approximatif) à Google. Nous n&apos;utilisons
+        pas la publicité personnalisée. Si tu refuses, rien n&apos;est envoyé
+        à Google. Tu peux changer d&apos;avis à tout moment :{" "}
+        <CookieReset />.
+      </p>
+
+      <h2>Si nous ajoutons des comptes ou des outils</h2>
+      <p>
+        Plus tard, MLGxGame pourra proposer des comptes ou des achats. Avant
+        cela, nous mettrons cette page à jour pour t&apos;expliquer exactement
+        ce qui est collecté, pourquoi, et combien de temps c&apos;est conservé.
       </p>
       <ul>
         <li>
