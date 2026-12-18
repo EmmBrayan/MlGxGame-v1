@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import TextPage from "@/components/TextPage";
+import { CookieReset } from "@/components/CookieBanner";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité - MLGxGame",
