@@ -12,13 +12,7 @@ export default function GameDetail({ game, onClose }: Props) {
   const isBrowser = game.type === "navigateur";
 
   return (
-    <section className="relative flex scroll-mt-20 overflow-hidden rounded-2xl border border-accent/30 bg-card">
-      {/* Une lueur violette à droite, comme le logo de l'accueil : pas de bord visible */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-1/2 h-28 w-28 -translate-y-1/2 rounded-full bg-accent/30 blur-3xl sm:h-40 sm:w-40"
-      />
-
+    <section className="relative flex scroll-mt-20 overflow-hidden rounded-xl border border-border border-l-[3px] border-l-accent bg-card">
       {/* Le texte à gauche */}
       <div className="relative flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:gap-2 sm:p-4">
         <div>
@@ -44,7 +38,7 @@ export default function GameDetail({ game, onClose }: Props) {
         <div className="mt-1 flex flex-wrap items-center gap-2">
           <PlayButton
             game={game}
-            className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white sm:text-xs"
+            className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:opacity-90 sm:text-xs"
           />
           <Link
             href={`/games/${game.slug}`}
@@ -55,7 +49,7 @@ export default function GameDetail({ game, onClose }: Props) {
         </div>
       </div>
 
-      {/* L'image à droite : pour l'instant la lettre en contour, sans cadre */}
+      {/* L'image à droite : pour l'instant la lettre en contour */}
       <div className="relative flex w-20 shrink-0 items-center justify-center sm:w-28">
         <span
           aria-hidden="true"
