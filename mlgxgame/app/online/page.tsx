@@ -17,6 +17,7 @@ export default async function OnlinePage() {
       title="Jeux en ligne"
       intro="Zéro téléchargement : un clic et tu joues, directement dans ton navigateur. Des jeux simples et amusants, choisis pour se divertir sainement."
       list={list}
+      banner="online"
     />
   );
 }
