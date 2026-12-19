@@ -11,18 +11,12 @@ export default function FeaturedSquare({ game, title }: Props) {
     <section className="mx-auto my-5 w-full max-w-[11rem] sm:max-w-[14rem]">
       <Link
         href={`/games/${game.slug}`}
-        className="group relative block aspect-square overflow-hidden rounded-2xl border border-border bg-card transition duration-200 hover:border-accent/60"
+        className="group relative block aspect-square overflow-hidden rounded-xl border border-border border-l-[3px] border-l-accent bg-card transition duration-200 hover:border-accent/60 hover:border-l-accent"
       >
-        {/* Lueur violette, comme le logo de l'accueil */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-accent/30 blur-3xl transition duration-300 group-hover:bg-accent/50"
-        />
-
         {/* La lettre en contour */}
         <span
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center pb-6 text-7xl font-black text-transparent opacity-70 transition duration-300 [-webkit-text-stroke:2px_var(--accent)] group-hover:scale-110 group-hover:opacity-100 sm:text-8xl"
+          className="absolute inset-0 flex items-center justify-center pb-8 text-7xl font-black text-transparent opacity-60 transition duration-300 [-webkit-text-stroke:2px_var(--accent)] group-hover:scale-105 group-hover:opacity-100 sm:text-8xl"
         >
           {game.name.charAt(0)}
         </span>
@@ -36,11 +30,11 @@ export default function FeaturedSquare({ game, title }: Props) {
             <span className="block truncate text-xs font-bold sm:text-sm">
               {game.name}
             </span>
-            <span className="block truncate text-[10px] text-foreground/50">
+            <span className="mt-1 block w-max max-w-full truncate rounded-full bg-accent/15 px-1.5 py-px text-[10px] text-violet-300">
               {game.genre}
             </span>
           </span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs text-white transition group-hover:translate-x-0.5">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-xs text-white transition group-hover:translate-x-0.5">
             →
           </span>
         </span>
