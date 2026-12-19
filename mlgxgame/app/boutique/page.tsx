@@ -10,6 +10,7 @@ export default function ShopPage() {
   return (
     <ComingSoon
       title="Boutique"
+      banner="boutique"
       text="Des equipement gaming facile a trouver tout se dont tu as besoin. Cette page arrive bientôt."
     />
   );
