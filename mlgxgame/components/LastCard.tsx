@@ -10,7 +10,7 @@ export default function LastCard({
   return (
     <Link
       href={href}
-      className="flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border text-foreground/60 transition hover:border-accent hover:text-accent"
+      className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border text-foreground/60 transition hover:border-accent hover:text-accent"
     >
       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-current text-2xl leading-none">
         +
