@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PlatformBadges from "@/components/PlatformBadges";
 import type { Game } from "@/data/games";
+import PlayButton from "@/components/PlayButton";
 
 type Props = {
   game: Game;
@@ -40,15 +41,10 @@ export default function GameDetail({ game, onClose }: Props) {
           {game.description}
         </p>
 
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          {/* Le vrai lien viendra avec la colonne "url" dans Supabase */}
-          <button
-            type="button"
-            disabled
-            title="Bientôt disponible"
-            className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white opacity-60 sm:text-xs"
-          >
-            {isBrowser ? "Jouer" : "Télécharger"}
+        <PlayButton
+            game={game}
+            className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white sm:text-xs"
+          />
           </button>
           <Link
             href={`/games/${game.slug}`}
