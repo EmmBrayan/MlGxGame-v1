@@ -19,6 +19,7 @@ export default async function PcPage() {
       title="Jeux PC"
       intro="Des jeux à télécharger sur ordinateur, gratuits ou payants. Chaque jeu est choisi pour le plaisir de jouer, et on t'envoie vers la boutique officielle pour l'installer."
       list={list}
+      banner="pc"
     />
   );
 }
