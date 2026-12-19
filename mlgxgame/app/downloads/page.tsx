@@ -17,6 +17,7 @@ export default async function DownloadsPage() {
       title="Jeux à télécharger"
       intro="Tous nos jeux à installer, sur ordinateur comme sur téléphone, gratuits ou payants. Choisis ta plateforme sur les pages Jeux PC et Jeux mobile, ou parcours tout ici : on t'envoie toujours vers la boutique officielle."
       list={list}
+      banner="downloads"
     />
   );
 }
