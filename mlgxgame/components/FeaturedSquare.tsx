@@ -8,33 +8,29 @@ type Props = {
 
 export default function FeaturedSquare({ game, title }: Props) {
   return (
-    <section className="mx-auto my-5 w-full max-w-[11rem] sm:max-w-[14rem]">
+    <section className="mx-auto my-6 w-full max-w-[12rem] sm:max-w-[15rem]">
       <Link
         href={`/games/${game.slug}`}
-        className="group relative block aspect-square overflow-hidden rounded-xl border border-border border-l-[3px] border-l-accent bg-card transition duration-200 hover:border-accent/60 hover:border-l-accent"
+        className="panel-link bar group relative block aspect-square overflow-hidden"
       >
         {/* La lettre en contour */}
         <span
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center pb-8 text-7xl font-black text-transparent opacity-60 transition duration-300 [-webkit-text-stroke:2px_var(--accent)] group-hover:scale-105 group-hover:opacity-100 sm:text-8xl"
+          className="outline-letter absolute inset-0 flex items-center justify-center pb-10 text-7xl opacity-60 sm:text-8xl"
         >
           {game.name.charAt(0)}
         </span>
 
-        <span className="absolute left-2.5 top-2.5 rounded-full border border-accent/40 px-2 py-0.5 text-[10px] font-medium text-accent">
-          {title}
-        </span>
+        <span className="pill-accent absolute left-2.5 top-2.5">{title}</span>
 
-        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-2.5">
+        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
           <span className="min-w-0">
-            <span className="block truncate text-xs font-bold sm:text-sm">
-              {game.name}
-            </span>
-            <span className="mt-1 block w-max max-w-full truncate rounded-full bg-accent/15 px-1.5 py-px text-[10px] text-violet-300">
-              {game.genre}
+            <span className="block truncate text-sm font-bold">{game.name}</span>
+            <span className="mt-1 block">
+              <span className="pill">{game.genre}</span>
             </span>
           </span>
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-xs text-white transition group-hover:translate-x-0.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-sm text-white transition group-hover:translate-x-0.5">
             →
           </span>
         </span>
