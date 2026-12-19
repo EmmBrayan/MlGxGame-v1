@@ -10,6 +10,7 @@ export default function TemplatesPage() {
   return (
     <ComingSoon
       title="Templates web"
+      banner="templates"
       text="Des modèles de sites prêts à l'emploi, pour lancer ton projet sans coder. Cette page arrive bientôt."
     />
   );
