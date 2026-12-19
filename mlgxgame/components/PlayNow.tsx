@@ -8,9 +8,9 @@ import type { Game } from "@/data/games";
 // L'élément en plus, visible seulement sur grand écran (dès 1024 px)
 function Featured({ game }: { game: Game }) {
   return (
-    <aside className="hidden w-80 shrink-0 flex-col justify-between rounded-2xl border border-border bg-card p-5 lg:flex">
+    <aside className="hidden w-80 shrink-0 flex-col justify-between rounded-xl border border-border border-l-[3px] border-l-accent bg-card p-5 lg:flex">
       <div>
-        <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
+        <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-violet-300">
           À la une
         </span>
         <h3 className="mt-4 text-2xl font-bold tracking-tight">{game.name}</h3>
@@ -19,7 +19,7 @@ function Featured({ game }: { game: Game }) {
       </div>
       <Link
         href={`/games/${game.slug}`}
-        className="mt-4 rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-white transition hover:opacity-90"
+        className="mt-4 rounded-lg bg-accent px-4 py-3 text-center text-sm font-semibold text-white transition hover:opacity-90"
       >
         Jouer maintenant
       </Link>
@@ -47,7 +47,7 @@ export default async function PlayNow() {
           ))}
         </div>
 
-        <div className="relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl border border-border border-l-[3px] border-l-accent bg-card">
           <div className="absolute inset-2">
             <GamesScroller games={browserGames} />
           </div>
