@@ -19,26 +19,26 @@ export default function GameTile({
     <Link
       href={`/games/${game.slug}`}
       onClick={onClick}
-      className={`group relative block overflow-hidden rounded-xl border border-border border-l-[3px] border-l-accent bg-card transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:border-l-accent ${className}`}
+      className={`tile ${className}`}
     >
       {badge && (
-        <span className="absolute left-1.5 top-1.5 rounded-full border border-accent/40 bg-background/60 px-1.5 py-0.5 text-[9px] font-medium text-accent sm:text-[10px]">
+        <span className="pill-accent absolute left-1.5 top-1.5 bg-background/70">
           {badge}
         </span>
       )}
 
-      {/* Le nom en bas, puis la plateforme ou le genre en petite pastille */}
-      <span className="absolute inset-x-0 bottom-0 px-2 pb-1.5 sm:px-3 sm:pb-2.5">
-        <span className="block truncate text-[11px] font-semibold sm:text-sm">
+      {/* Le nom en bas, puis la plateforme ou le genre */}
+      <span className="absolute inset-x-0 bottom-0 px-2 pb-2 sm:px-3 sm:pb-3">
+        <span className="line-clamp-2 block text-xs font-semibold leading-tight sm:text-sm">
           {game.name}
         </span>
         {game.platforms ? (
-          <span className="mt-1 flex flex-wrap gap-1">
+          <span className="mt-1.5 flex flex-wrap gap-1">
             <PlatformBadges platforms={game.platforms} />
           </span>
         ) : (
-          <span className="mt-1 hidden w-max max-w-full truncate rounded-full bg-accent/15 px-1.5 py-px text-[10px] text-violet-300 sm:inline-block">
-            {game.genre}
+          <span className="mt-1.5 hidden sm:block">
+            <span className="pill">{game.genre}</span>
           </span>
         )}
       </span>
