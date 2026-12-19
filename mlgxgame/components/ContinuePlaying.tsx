@@ -10,7 +10,7 @@ import LastCard from "@/components/LastCard";
 
 const MAX = 12;
 
-type Props = {  
+type Props = {
   list: Game[];
   title?: string;
   moreHref?: string;
@@ -30,23 +30,20 @@ export default function ContinuePlaying({
   const items =
     picks === null
       ? Array.from({ length: MAX }, (_, i) => (
-        <div
-          key={i}
-          className="aspect-[3/4] animate-pulse rounded-2xl border border-border bg-card"
-        />
-      ))
+          <div key={i} className="panel aspect-[3/4] animate-pulse" />
+        ))
       : picks.map(({ game, reason }) => (
-        <GameCardDesign
-          key={game.slug}
-          game={game}
-          badge={reason === "recent" ? "Reprendre" : "À essayer"}
-          onClick={() => addRecent(game.slug)}
-        />
-      ));
+          <GameCardDesign
+            key={game.slug}
+            game={game}
+            badge={reason === "recent" ? "Reprendre" : "À essayer"}
+            onClick={() => addRecent(game.slug)}
+          />
+        ));
 
   return (
-    <section className="mt-6">
-      <h3 className="mb-3 text-lg font-semibold text-foreground">{title}</h3>
+    <section className="mt-8">
+      <h3 className="mb-3 text-xl font-semibold text-foreground">{title}</h3>
       <GameRow items={items} more={<LastCard href={moreHref} />} />
     </section>
   );
