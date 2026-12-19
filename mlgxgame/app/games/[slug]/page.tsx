@@ -89,7 +89,7 @@ export default async function GamePage({ params }: Props) {
                         game={game}
                         className="mt-8 inline-block rounded-full bg-accent px-6 py-3 font-medium text-white"
                     />
-                    </button>
+                
                 </div>
             </div>
         </main>
