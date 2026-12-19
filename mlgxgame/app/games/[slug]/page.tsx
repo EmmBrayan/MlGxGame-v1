@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getGames } from "@/lib/games";
+import PlayButton from "@/components/PlayButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -74,13 +75,10 @@ export default async function GamePage({ params }: Props) {
                         {game.description}
                     </p>
 
-                    {/* Bouton provisoire : on le branchera à la prochaine étape */}
-                    <button
-                        type="button"
-                        disabled
-                        className="mt-8 rounded-full bg-accent px-6 py-3 font-medium text-white opacity-60"
-                    >
-                        {isBrowser ? "Jouer" : "Télécharger"}
+                                        <PlayButton
+                        game={game}
+                        className="mt-8 inline-block rounded-full bg-accent px-6 py-3 font-medium text-white"
+                    />
                     </button>
                 </div>
             </div>
