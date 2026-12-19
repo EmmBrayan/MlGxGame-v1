@@ -24,12 +24,19 @@ export default function AboutPage() {
         <li>Des templates de sites web et une sélection de matériel gaming</li>
       </ul>
 
-      <h2>Notre indépendance</h2>
+      <h2>Marques, liens et commissions</h2>
       <p>
-        MLGxGame n&apos;est affilié à aucun éditeur de jeux. Les noms de jeux
-        et les marques cités appartiennent à leurs propriétaires respectifs.
-        Nous ne faisons que présenter les jeux et renvoyer vers leurs sites
-        officiels.
+        Les noms de jeux et les marques cités appartiennent à leurs
+        propriétaires respectifs. MLGxGame est un site indépendant : il n&apos;est
+        pas géré par les éditeurs des jeux présentés, et ce sont nous qui
+        choisissons ce que nous mettons en avant.
+      </p>
+      <p>
+        Certains liens, vers des jeux, du matériel gaming ou d&apos;autres
+        produits, peuvent être des liens d&apos;affiliation : si tu achètes
+        après avoir cliqué, nous pouvons toucher une petite commission, sans
+        aucun coût supplémentaire pour toi. Cela nous aide à faire vivre le
+        site. Les liens concernés seront signalés.
       </p>
 
       <h2>Liens d&apos;affiliation</h2>
