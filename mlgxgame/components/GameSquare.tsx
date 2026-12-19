@@ -12,33 +12,18 @@ export default function GameSquare({ game, selected, onSelect }: Props) {
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`group relative aspect-square overflow-hidden rounded-2xl border bg-card text-left transition duration-200 ${
+      className={`group relative aspect-square overflow-hidden rounded-xl border border-l-[3px] border-l-accent text-left transition duration-200 ${
         selected
-          ? "border-accent shadow-[0_0_20px_-6px] shadow-accent/70"
-          : "border-border hover:border-accent/60"
+          ? "border-accent bg-accent/10"
+          : "border-border bg-card hover:-translate-y-0.5 hover:border-accent/60 hover:border-l-accent"
       }`}
     >
-      {/* Une lueur violette dans le coin, comme le logo de l'accueil */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-5 -top-5 h-16 w-16 rounded-full bg-accent/30 blur-2xl transition duration-300 group-hover:bg-accent/50 sm:h-24 sm:w-24"
-      />
-
-      {/* La lettre du jeu, dessinée en contour (en attendant les vraies images) */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center pb-4 text-5xl font-black text-transparent opacity-60 transition duration-300 [-webkit-text-stroke:1.5px_var(--accent)] group-hover:scale-110 group-hover:opacity-100 sm:pb-6 sm:text-7xl"
-      >
-        {game.name.charAt(0)}
-      </span>
-
-      {/* Le nom en bas, avec un petit trait violet */}
+      {/* Le nom en bas, puis le genre en petite pastille */}
       <span className="absolute inset-x-0 bottom-0 px-2 pb-1.5 sm:px-3 sm:pb-2.5">
-        <span className="mb-1 block h-0.5 w-4 rounded-full bg-accent transition-all duration-300 group-hover:w-8 sm:mb-1.5" />
         <span className="block truncate text-[11px] font-semibold sm:text-sm">
           {game.name}
         </span>
-        <span className="hidden truncate text-[10px] text-foreground/50 sm:block">
+        <span className="mt-1 block w-max max-w-full truncate rounded-full bg-accent/15 px-1.5 py-px text-[8px] text-violet-300 sm:text-[10px]">
           {game.genre}
         </span>
       </span>
