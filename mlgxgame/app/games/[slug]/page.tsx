@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const game = games.find((g) => g.slug === slug);
     if (!game) return {};
     return {
-        title: `${game.name} - MLGxGame`,
+        title: `${game.name} : ${game.type === "navigateur" ? "jouer en ligne" : "télécharger"} - MLGxGame`,
         description: game.description,
     };
 }
@@ -71,9 +71,19 @@ export default async function GamePage({ params }: Props) {
                         )}
                     </div>
 
-                    <p className="mt-6 leading-relaxed text-foreground/80">
+                                        <p className="mt-6 leading-relaxed text-foreground/80">
                         {game.description}
                     </p>
+                    {game.long_description && (
+                        <>
+                            <h2 className="mt-6 text-xl font-semibold text-foreground">
+                                Présentation
+                            </h2>
+                            <p className="mt-2 leading-relaxed text-foreground/70">
+                                {game.long_description}
+                            </p>
+                        </>
+                    )}
 
                                         <PlayButton
                         game={game}
