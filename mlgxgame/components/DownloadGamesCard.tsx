@@ -9,15 +9,13 @@ export default async function DownloadGamesCard() {
   const androidGames = downloads.filter((g) => g.platforms?.includes("android"));
 
   return (
-    <section className="mt-12">
-      <h2 className="text-xl font-bold tracking-tight">
-        Télécharge ton prochain jeu
-      </h2>
-      <p className="mt-1 text-sm text-foreground/60">
+    <section className="mt-14 sm:mt-16">
+      <h2 className="section-title">Télécharge ton prochain jeu</h2>
+      <p className="section-text">
         Sur PC ou Android, gratuit ou payant : on t&apos;envoie vers la boutique officielle.
       </p>
 
-      <div className="mt-4 grid grid-cols-2 items-start gap-3">
+      <div className="mt-5 grid grid-cols-2 items-start gap-3">
         <GamesColumn title="games PC" list={pcGames} />
         <GamesColumn title="games Android" list={androidGames} />
       </div>
