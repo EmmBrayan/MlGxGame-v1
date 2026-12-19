@@ -1,99 +1,81 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import GameTile from "@/components/GameTile";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import type { Game } from "@/data/games";
 
-const SPEED = 40; // vitesse en pixels par seconde
-const RESUME_DELAY = 2000; // pause (ms) après une interaction
+const DELAY = 3500; // temps (ms) pendant lequel un jeu reste affiché
 
+// Un jeu à la fois : il grandit un peu en arrivant, reste un moment,
+// puis grossit encore en disparaissant pendant que le suivant arrive.
 export default function GamesScroller({ games }: { games: Game[] }) {
-    const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState({ current: 0, previous: -1 });
+  const [paused, setPaused] = useState(false);
 
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
+  useEffect(() => {
+    if (games.length < 2 || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        // On démarre sur la copie du milieu (il y en a 3)
-        el.scrollLeft = el.scrollWidth / 3;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => {
+      setState((s) => ({
+        current: (s.current + 1) % games.length,
+        previous: s.current,
+      }));
+    }, DELAY);
+    return () => clearTimeout(id);
+  }, [state.current, paused, games.length]);
 
-        let pos = el.scrollLeft;
-        let last = performance.now();
-        let pausedUntil = 0;
-        let holding = false;
-        let frame = 0;
+  if (games.length === 0) return null;
 
-        const hold = () => {
-            holding = true;
-        };
-        const release = () => {
-            holding = false;
-            pausedUntil = performance.now() + RESUME_DELAY;
-        };
+  return (
+    <div
+      className="relative h-full"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {games.map((g, i) => {
+        const active = i === state.current;
+        const leaving = i === state.previous;
+        return (
+          <Link
+            key={g.slug}
+            href={`/games/${g.slug}`}
+            aria-hidden={!active}
+            tabIndex={active ? 0 : -1}
+            className={`absolute inset-0 flex flex-col justify-center gap-1.5 overflow-hidden rounded-lg px-3 transition duration-700 ease-out sm:gap-2 sm:px-6 ${
+              active
+                ? "scale-100 opacity-100"
+                : leaving
+                  ? "pointer-events-none scale-110 opacity-0"
+                  : "pointer-events-none scale-90 opacity-0"
+            }`}
+          >
+            {/* Grande lettre en contour, derrière le texte */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 text-8xl font-black text-transparent opacity-30 [-webkit-text-stroke:1.5px_var(--accent)] sm:right-4 sm:text-9xl"
+            >
+              {g.name.charAt(0)}
+            </span>
 
-        el.addEventListener("touchstart", hold, { passive: true });
-        el.addEventListener("touchend", release);
-        el.addEventListener("touchcancel", release);
-        el.addEventListener("mouseenter", hold);
-        el.addEventListener("mouseleave", release);
-
-        const tick = (now: number) => {
-            const dt = Math.min(now - last, 64);
-            last = now;
-
-            // Boucle infinie : on saute d'une copie, c'est invisible
-            const w = el.scrollWidth / 3;
-            let current = el.scrollLeft;
-            if (w > 0 && current < w) {
-                current += w;
-                pos += w;
-                el.scrollLeft = current;
-            } else if (w > 0 && current >= 2 * w) {
-                current -= w;
-                pos -= w;
-                el.scrollLeft = current;
-            }
-
-            if (holding || now < pausedUntil) {
-                pos = current; // on suit l'utilisateur
-            } else if (Math.abs(current - pos) > 2) {
-                pos = current; // il a fait défiler (élan du doigt, molette)
-                pausedUntil = now + RESUME_DELAY;
-            } else {
-                pos += (SPEED * dt) / 1000; // défilement automatique
-                el.scrollLeft = pos;
-            }
-
-            frame = requestAnimationFrame(tick);
-        };
-        frame = requestAnimationFrame(tick);
-
-        return () => {
-            cancelAnimationFrame(frame);
-            el.removeEventListener("touchstart", hold);
-            el.removeEventListener("touchend", release);
-            el.removeEventListener("touchcancel", release);
-            el.removeEventListener("mouseenter", hold);
-            el.removeEventListener("mouseleave", release);
-        };
-    }, []);
-
-    return (
-        <div
-            ref={ref}
-            className="flex h-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-            {[0, 1, 2].flatMap((copy) =>
-                games.map((g) => (
-                    <div key={`${copy}-${g.slug}`} className="h-full shrink-0 pr-2">
-                        <GameTile
-                            game={g}
-                            className="h-full w-24 sm:w-36 lg:w-52"
-                        />
-                    </div>
-                )),
-            )}
-        </div>
-    );
+            <span className="relative w-max rounded-full border border-accent/40 px-2 py-0.5 text-[9px] font-medium text-accent sm:text-[10px]">
+              À essayer
+            </span>
+            <span className="relative truncate text-base font-bold sm:text-2xl">
+              {g.name}
+            </span>
+            <span className="relative w-max max-w-full truncate rounded-full bg-accent/15 px-2 py-px text-[10px] text-violet-300 sm:text-xs">
+              {g.genre}
+            </span>
+            <span className="relative line-clamp-2 hidden max-w-md text-sm text-foreground/70 sm:block">
+              {g.description}
+            </span>
+            <span className="relative mt-1 w-max rounded-lg bg-accent px-3 py-1.5 text-[11px] font-semibold text-white sm:text-sm">
+              Jouer →
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
 }
