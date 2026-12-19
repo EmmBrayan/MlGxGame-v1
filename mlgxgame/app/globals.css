@@ -23,3 +23,69 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+/* =====================================================================
+   LE STYLE DU SITE, défini une seule fois.
+   Pour changer le look de tous les cadres, boutons ou pastilles du site,
+   modifie seulement ce qui est ci-dessous.
+   ===================================================================== */
+
+/* Un cadre sombre : bordure fine, coins arrondis */
+@utility panel {
+  @apply rounded-xl border border-border bg-card;
+}
+
+/* Une petite carte cliquable (jeu) : réagit au survol */
+@utility tile {
+  @apply relative block overflow-hidden rounded-xl border border-border bg-card transition duration-200 hover:border-accent/60;
+  /* carte "ouverte" (sélectionnée) */
+  &[aria-pressed="true"] {
+    @apply border-accent bg-accent/10;
+  }
+}
+
+/* Un grand cadre cliquable */
+@utility panel-link {
+  @apply rounded-xl border border-border bg-card transition duration-200 hover:border-accent/60;
+}
+
+/* Barre violette à gauche : seulement pour les GRANDS cadres */
+@utility bar {
+  border-left-width: 3px;
+  border-left-color: var(--accent) !important;
+}
+
+/* Petite pastille grise (genre, plateforme...) */
+@utility pill {
+  @apply inline-block w-max max-w-full truncate rounded-full bg-foreground/10 px-2 py-0.5 text-xs text-foreground/70;
+}
+
+/* Petite pastille violette contour (étiquette spéciale : "À la une"...) */
+@utility pill-accent {
+  @apply inline-block w-max max-w-full truncate rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent;
+}
+
+/* Bouton principal (violet) */
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white transition hover:opacity-90;
+}
+
+/* Bouton secondaire (contour) */
+@utility btn-ghost {
+  @apply inline-flex items-center justify-center rounded-lg border border-border px-3 py-2 text-sm font-medium text-foreground/80 transition hover:border-accent hover:text-accent;
+}
+
+/* Grande lettre dessinée en contour violet (en attendant les vraies images) */
+@utility outline-letter {
+  color: transparent;
+  font-weight: 900;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+/* Titre et phrase d'une section de l'accueil */
+@utility section-title {
+  @apply text-2xl font-bold tracking-tight sm:text-3xl;
+}
+@utility section-text {
+  @apply mt-1.5 text-sm text-foreground/60 sm:text-base;
+}
