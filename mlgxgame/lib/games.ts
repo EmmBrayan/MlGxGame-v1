@@ -11,6 +11,8 @@ type Row = {
   platforms: ("pc" | "android" | "ios")[] | null;
   price: "gratuit" | "payant" | null;
   featured: boolean;
+  url: string | null;
+  affiliate_url: string | null;
 };
 
 // Lit les jeux dans Supabase. Si ça échoue, on renvoie une liste vide.
@@ -42,6 +44,8 @@ export async function getGames(): Promise<Game[]> {
       platforms: r.platforms ?? undefined,
       price: r.price ?? undefined,
       featured: r.featured || undefined,
+      url: r.url ?? undefined,
+      affiliate_url: r.affiliate_url ?? undefined,
     }));
   } catch {
     return [];
