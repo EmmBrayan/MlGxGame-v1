@@ -3,12 +3,13 @@
 
 export type Slide = {
   title: string;
-  highlight?: string; // le mot du titre qui sera en violet
+  highlight?: string; // le mot du titre qui sera en violet (il ne doit apparaître qu'une fois)
   text: string;
   cta: string; // le texte du petit lien en bas
   href: string; // où mène un clic sur le panneau
   icon?: string; // un grand symbole à droite
   logo?: boolean; // true = affiche le logo MLGxGame à droite
+  art?: "manette" | "pc" | "telephone"; // dessin discret en arrière-plan
 };
 
 export const homeSlides: Slide[] = [
@@ -18,6 +19,7 @@ export const homeSlides: Slide[] = [
     text: "Ton univers entièrement personnalisable",
     cta: "En savoir plus",
     href: "/a-propos",
+    art: "manette",
     logo: true,
   },
   {
@@ -26,6 +28,7 @@ export const homeSlides: Slide[] = [
     text: "Zéro téléchargement : un clic et tu joues dans ton navigateur.",
     cta: "Voir les jeux en ligne",
     href: "/online",
+    art: "pc",
     icon: "▶",
   },
   {
@@ -34,6 +37,7 @@ export const homeSlides: Slide[] = [
     text: "Sur PC et mobile, gratuit ou payant : on t'envoie vers la boutique officielle.",
     cta: "Voir les jeux à télécharger",
     href: "/downloads",
+    art: "telephone",
     icon: "↓",
   },
 ];
@@ -46,6 +50,7 @@ export const banners = {
       text: "Pour s'amuser sainement, sans rien installer.",
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
+      art: "manette",
       logo: true,
     },
     {
@@ -54,6 +59,7 @@ export const banners = {
       text: "Découvre notre sélection à télécharger sur ordinateur.",
       cta: "Voir les jeux PC",
       href: "/pc",
+      art: "pc",
       icon: "↓",
     },
   ],
@@ -64,6 +70,7 @@ export const banners = {
       text: "Gratuits ou payants, on t'envoie vers la boutique officielle.",
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
+      art: "pc",
       logo: true,
     },
     {
@@ -72,6 +79,7 @@ export const banners = {
       text: "Joue directement dans ton navigateur, en un clic.",
       cta: "Voir les jeux en ligne",
       href: "/online",
+      art: "manette",
       icon: "▶",
     },
   ],
@@ -82,6 +90,7 @@ export const banners = {
       text: "Sur Android et iPhone, gratuits ou payants.",
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
+      art: "telephone",
       logo: true,
     },
     {
@@ -90,6 +99,7 @@ export const banners = {
       text: "Découvre nos jeux à télécharger sur PC.",
       cta: "Voir les jeux PC",
       href: "/pc",
+      art: "pc",
       icon: "↓",
     },
   ],
@@ -100,6 +110,7 @@ export const banners = {
       text: "PC, Android et iPhone : choisis ta plateforme.",
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
+      art: "pc",
       logo: true,
     },
     {
@@ -109,6 +120,47 @@ export const banners = {
       cta: "Voir les jeux en ligne",
       href: "/online",
       icon: "▶",
+      art: "manette",
+    },
+  ],
+  templates: [
+    {
+      title: "Des templates pour ton site",
+      highlight: "ton site",
+      text: "Bientôt : des modèles prêts à l'emploi pour lancer ton projet.",
+      cta: "Qui sommes-nous ?",
+      href: "/a-propos",
+      logo: true,
+      art: "pc",
+    },
+    {
+      title: "En attendant, joue !",
+      highlight: "joue",
+      text: "Zéro téléchargement : un clic et tu joues.",
+      cta: "Voir les jeux en ligne",
+      href: "/online",
+      icon: "▶",
+      art: "manette",
+    },
+  ],
+  boutique: [
+    {
+      title: "Le matériel des gamers",
+      highlight: "gamers",
+      text: "Bientôt : une sélection de matériel gaming facile à trouver.",
+      cta: "Qui sommes-nous ?",
+      href: "/a-propos",
+      logo: true,
+      art: "manette",
+    },
+    {
+      title: "Un nouveau jeu à essayer ?",
+      highlight: "jeu",
+      text: "Découvre nos jeux à télécharger sur PC et mobile.",
+      cta: "Voir les jeux à télécharger",
+      href: "/downloads",
+      icon: "↓",
+      art: "telephone",
     },
   ],
 } satisfies Record<string, Slide[]>;
