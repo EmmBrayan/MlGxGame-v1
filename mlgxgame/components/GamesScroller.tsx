@@ -30,8 +30,9 @@ export default function GamesScroller({ games }: { games: Game[] }) {
   return (
     <div
       className="relative h-full"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      // Souris seulement : le doigt ne doit pas bloquer l'animation
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
     >
       {games.map((g, i) => {
         const active = i === state.current;
@@ -53,26 +54,20 @@ export default function GamesScroller({ games }: { games: Game[] }) {
             {/* Grande lettre en contour, derrière le texte */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 text-8xl font-black text-transparent opacity-30 [-webkit-text-stroke:1.5px_var(--accent)] sm:right-4 sm:text-9xl"
+              className="outline-letter pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 text-8xl opacity-30 sm:right-4 sm:text-9xl"
             >
               {g.name.charAt(0)}
             </span>
 
-            <span className="relative w-max rounded-full border border-accent/40 px-2 py-0.5 text-[9px] font-medium text-accent sm:text-[10px]">
-              À essayer
-            </span>
-            <span className="relative truncate text-base font-bold sm:text-2xl">
+            <span className="pill-accent relative">À essayer</span>
+            <span className="relative truncate text-lg font-bold sm:text-2xl">
               {g.name}
             </span>
-            <span className="relative w-max max-w-full truncate rounded-full bg-accent/15 px-2 py-px text-[10px] text-violet-300 sm:text-xs">
-              {g.genre}
-            </span>
+            <span className="pill relative">{g.genre}</span>
             <span className="relative line-clamp-2 hidden max-w-md text-sm text-foreground/70 sm:block">
               {g.description}
             </span>
-            <span className="relative mt-1 w-max rounded-lg bg-accent px-3 py-1.5 text-[11px] font-semibold text-white sm:text-sm">
-              Jouer →
-            </span>
+            <span className="btn relative mt-1 w-max">Jouer →</span>
           </Link>
         );
       })}
