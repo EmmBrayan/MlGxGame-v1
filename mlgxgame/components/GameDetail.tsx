@@ -41,11 +41,23 @@ export default function GameDetail({ game, onClose }: Props) {
           {game.description}
         </p>
 
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+          <PlayButton
+            game={game}
+            className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white sm:text-xs"
+          />
+          <Link
+            href={`/games/${game.slug}`}
+            className="rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-medium text-foreground/80 transition hover:border-accent hover:text-accent sm:text-xs"
+          >
+            Voir la page
+          </Link>
+        </div>
+
         <PlayButton
             game={game}
             className="rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white sm:text-xs"
           />
-          </button>
           <Link
             href={`/games/${game.slug}`}
             className="rounded-lg border border-border px-2.5 py-1.5 text-[11px] font-medium text-foreground/80 transition hover:border-accent hover:text-accent sm:text-xs"
