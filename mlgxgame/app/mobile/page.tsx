@@ -21,6 +21,7 @@ export default async function MobilePage() {
       title="Jeux mobile"
       intro="Des jeux à télécharger sur ton téléphone, sur Android et iPhone, gratuits ou payants. Chaque jeu est choisi pour le plaisir de jouer, et on t'envoie vers la boutique officielle pour l'installer."
       list={list}
+      banner="mobile"
     />
   );
 }
