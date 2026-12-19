@@ -43,7 +43,7 @@ export default async function GamePage({ params }: Props) {
 
             <div className="mt-6 flex flex-col gap-6 sm:flex-row">
                 {/* Grande vignette avec la première lettre */}
-                <div className="flex aspect-square w-40 shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-6xl font-bold text-accent sm:w-56">
+            <div className="flex aspect-square w-40 shrink-0 items-center justify-center rounded-xl border border-border border-l-[3px] border-l-accent bg-card text-7xl font-black text-transparent [-webkit-text-stroke:2px_var(--accent)] sm:w-56 sm:text-8xl">  
                     {game.name[0]}
                 </div>
 
