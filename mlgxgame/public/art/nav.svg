@@ -1,4 +1,4 @@
-<svg xmlns="http://w3.org" viewBox="0 0 320 200" fill="none" stroke="#f4f4f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="#f4f4f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <!-- Fenêtre principale du navigateur -->
   <rect x="40" y="16" width="240" height="168" rx="12" />
   <path d="M40 48h240" />
@@ -56,4 +56,4 @@
   <!-- Étincelles et décorations extérieures -->
   <path d="M20 60h10M25 55v10M296 150h12M302 144v12M300 40h8" stroke-width="2" />
   <circle cx="22" cy="170" r="3" />
-</svg>
+</>
