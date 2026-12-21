@@ -37,6 +37,7 @@ export default function ContinuePlaying({
             key={game.slug}
             game={game}
             badge={reason === "recent" ? "Reprendre" : "À essayer"}
+            className="aspect-square lg:aspect-[3/4]"
             onClick={() => addRecent(game.slug)}
           />
         ));
