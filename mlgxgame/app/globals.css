@@ -3,8 +3,8 @@
 :root {
   --background: #050507;
   --foreground: #f4f4f6;
-  --card: #0d0d12;
-  --border: #1d1d27;
+  --card: #0e0e12;
+  --border: #1a1a22;
   --accent: #8b5cf6;
 }
 
@@ -37,7 +37,7 @@ body {
 
 /* Une petite carte cliquable (jeu) : réagit au survol */
 @utility tile {
-  @apply relative block overflow-hidden rounded-xl border border-border bg-card transition duration-200 hover:border-accent/60;
+  @apply relative block overflow-hidden rounded-3xl border border-border bg-card transition duration-200 hover:border-accent/60;
   /* carte "ouverte" (sélectionnée) */
   &[aria-pressed="true"] {
     @apply border-accent bg-accent/10;
@@ -46,7 +46,7 @@ body {
 
 /* Un grand cadre cliquable */
 @utility panel-link {
-  @apply rounded-xl border border-border bg-card transition duration-200 hover:border-accent/60;
+  @apply rounded-3xl border border-border bg-card transition duration-200 hover:border-accent/60;
 }
 
 /* Barre violette à gauche : seulement pour les GRANDS cadres */
@@ -57,7 +57,7 @@ body {
 
 /* Petite pastille grise (genre, plateforme...) */
 @utility pill {
-  @apply inline-block w-max max-w-full truncate rounded-full bg-foreground/10 px-2 py-0.5 text-xs text-foreground/70;
+  @apply inline-block w-max max-w-full truncate rounded-full bg-[#1d1d24] px-2.5 py-0.5 text-xs text-foreground/70;
 }
 
 /* Petite pastille violette contour (étiquette spéciale : "À la une"...) */
@@ -67,12 +67,12 @@ body {
 
 /* Bouton principal (violet) */
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white transition hover:opacity-90;
+  @apply inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90;
 }
 
 /* Bouton secondaire (contour) */
 @utility btn-ghost {
-  @apply inline-flex items-center justify-center rounded-lg border border-border px-3 py-2 text-sm font-medium text-foreground/80 transition hover:border-accent hover:text-accent;
+  @apply inline-flex items-center justify-center rounded-full border border-border bg-[#15151a] px-4 py-2 text-sm font-medium text-foreground/80 transition hover:border-accent hover:text-accent;
 }
 
 /* Grande lettre dessinée en contour violet (en attendant les vraies images) */
