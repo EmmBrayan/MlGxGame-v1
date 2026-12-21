@@ -28,7 +28,7 @@ export const homeSlides: Slide[] = [
     text: "Zéro téléchargement : un clic et tu joues dans ton navigateur.",
     cta: "Voir les jeux en ligne",
     href: "/online",
-    art: "navigateur",
+    art: "nav",
     icon: "▶",
   },
   {
@@ -79,7 +79,7 @@ export const banners = {
       text: "Joue directement dans ton navigateur, en un clic.",
       cta: "Voir les jeux en ligne",
       href: "/online",
-      art: "navigateur",
+      art: "nav",
       icon: "▶",
     },
   ],
@@ -110,7 +110,7 @@ export const banners = {
       text: "PC, Android et iPhone : choisis ta plateforme.",
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
-      art: "pc-telephone",
+      art: "navigateur",
       logo: true,
     },
     {
@@ -120,7 +120,7 @@ export const banners = {
       cta: "Voir les jeux en ligne",
       href: "/online",
       icon: "▶",
-      art: "navigateur",
+      art: "nav",
     },
   ],
   templates: [
@@ -131,7 +131,7 @@ export const banners = {
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
       logo: true,
-      art: "pc",
+      art: "navigateur",
     },
     {
       title: "En attendant, joue !",
@@ -140,7 +140,7 @@ export const banners = {
       cta: "Voir les jeux en ligne",
       href: "/online",
       icon: "▶",
-      art: "manette",
+      art: "nav",
     },
   ],
   boutique: [
