@@ -10,9 +10,9 @@ export default async function DownloadGamesCard() {
 
   return (
     <section className="mt-14 sm:mt-16">
-      <h2 className="section-title">Télécharge ton prochain jeu</h2>
+      <h2 className="section-title">Télécharge et joue</h2>
       <p className="section-text">
-        Sur PC ou Android, gratuit ou payant : on t&apos;envoie vers la boutique officielle.
+        Sur PC ou Android Ios , gratuit ou payant : on t&apos;envoie vers la boutique officielle.
       </p>
 
       <div className="mt-5 grid grid-cols-2 items-start gap-3">
