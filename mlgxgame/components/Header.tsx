@@ -95,13 +95,13 @@ export default function Header({ games }: { games: Game[] }) {
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Link
               href="/connexion"
-              className="flex h-10 items-center rounded-xl px-2.5 text-sm font-medium text-foreground/70 transition hover:text-foreground"
+              className="flex h-10 items-center rounded-full px-2.5 text-sm font-medium text-foreground/70 transition hover:text-foreground"
             >
               Connexion
             </Link>
             <Link
               href="/inscription"
-              className="flex h-10 items-center rounded-xl bg-accent px-3.5 text-sm font-semibold text-white transition hover:opacity-90"
+              className="flex h-10 items-center rounded-full bg-accent px-3.5 text-sm font-semibold text-white transition hover:opacity-90"
             >
               Inscription
             </Link>
