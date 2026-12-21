@@ -37,7 +37,7 @@ export const homeSlides: Slide[] = [
     text: "Sur PC et mobile, gratuit ou payant : on t'envoie vers la boutique officielle.",
     cta: "Voir les jeux à télécharger",
     href: "/downloads",
-    art: "telephone",
+    art: "pc-telephone",
     icon: "↓",
   },
 ];
@@ -79,7 +79,7 @@ export const banners = {
       text: "Joue directement dans ton navigateur, en un clic.",
       cta: "Voir les jeux en ligne",
       href: "/online",
-      art: "manette",
+      art: "navigateur",
       icon: "▶",
     },
   ],
@@ -110,7 +110,7 @@ export const banners = {
       text: "PC, Android et iPhone : choisis ta plateforme.",
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
-      art: "pc",
+      art: "pc-telephone",
       logo: true,
     },
     {
@@ -120,7 +120,7 @@ export const banners = {
       cta: "Voir les jeux en ligne",
       href: "/online",
       icon: "▶",
-      art: "manette",
+      art: "navigateur",
     },
   ],
   templates: [
@@ -151,7 +151,7 @@ export const banners = {
       cta: "Qui sommes-nous ?",
       href: "/a-propos",
       logo: true,
-      art: "manette",
+      art: "navigateur",
     },
     {
       title: "Un nouveau jeu à essayer ?",
