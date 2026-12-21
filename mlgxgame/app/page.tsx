@@ -26,8 +26,8 @@ export default function Home() {
             <Link
               key={c.href}
               href={c.href}
-              className="shrink-0 snap-start rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground/80 transition hover:border-accent hover:text-accent"
-            >
+              className="shrink-0 snap-start rounded-full border border-border bg-[#15151a] px-5 py-2.5 text-sm font-medium text-foreground/80 transition hover:border-accent hover:text-accent"
+              >
               {c.label}
             </Link>
           ))}
