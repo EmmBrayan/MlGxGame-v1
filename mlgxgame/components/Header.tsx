@@ -43,7 +43,7 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 const iconButton =
-  "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card transition hover:border-accent/60";
+  "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card transition hover:border-accent/60";
 
 // Le style commun de toutes les entrées du menu
 const itemBase =
