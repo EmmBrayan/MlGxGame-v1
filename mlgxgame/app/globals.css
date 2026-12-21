@@ -32,7 +32,7 @@ body {
 
 /* Un cadre sombre : bordure fine, coins arrondis */
 @utility panel {
-  @apply rounded-3xl border border-border bg-card;
+  @apply rounded-full border border-border bg-card;
 }
 
 /* Une petite carte cliquable (jeu) : réagit au survol */
