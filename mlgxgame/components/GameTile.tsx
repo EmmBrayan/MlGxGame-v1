@@ -21,14 +21,28 @@ export default function GameTile({
       onClick={onClick}
       className={`tile ${className}`}
     >
+      {/* L'image du jeu si elle existe, avec un dégradé pour garder le texte lisible */}
+      {game.image_url && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={game.image_url}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+        </>
+      )}
+
       {badge && (
-        <span className="pill-accent absolute left-1.5 top-1.5 bg-background/70">
+        <span className="pill-accent absolute left-1.5 top-1.5 z-10 bg-background/70">
           {badge}
         </span>
       )}
 
       {/* Le nom en bas, puis la plateforme ou le genre */}
-      <span className="absolute inset-x-0 bottom-0 px-2 pb-2 sm:px-3 sm:pb-3">
+      <span className="absolute inset-x-0 bottom-0 z-10 px-2 pb-2 sm:px-3 sm:pb-3">
         <span className="line-clamp-2 block text-xs font-semibold leading-tight sm:text-sm">
           {game.name}
         </span>
