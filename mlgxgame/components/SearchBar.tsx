@@ -70,7 +70,7 @@ export default function SearchBar({ games }: { games: Game[] }) {
           onKeyDown={(e) => e.key === "Escape" && close()}
           enterKeyHint="search"
           placeholder="Rechercher un jeu..."
-          className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm outline-none transition placeholder:text-foreground/40 focus:border-accent"
+          className="h-10 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm outline-none transition placeholder:text-foreground/40 focus:border-accent"
         />
       </form>
 
