@@ -28,7 +28,7 @@ export const homeSlides: Slide[] = [
     text: "Zéro téléchargement : un clic et tu joues dans ton navigateur.",
     cta: "Voir les jeux en ligne",
     href: "/online",
-    art: "pc",
+    art: "navigateur",
     icon: "▶",
   },
   {
