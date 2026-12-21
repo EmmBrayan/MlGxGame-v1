@@ -51,16 +51,26 @@ export default function GamesScroller({ games }: { games: Game[] }) {
                   : "pointer-events-none scale-90 opacity-0"
             }`}
           >
-            {/* Grande lettre en contour, derrière le texte */}
-            <span
-              aria-hidden="true"
-              className="outline-letter pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 text-8xl opacity-30 sm:right-4 sm:text-9xl"
-            >
-              {g.name.charAt(0)}
-            </span>
+            {/* Image du jeu à droite si elle existe, sinon grande lettre en contour */}
+            {g.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={g.image_url}
+                alt=""
+                loading="lazy"
+                className="pointer-events-none absolute right-3 top-1/2 aspect-[3/4] h-[70%] -translate-y-1/2 rounded-2xl object-cover shadow-lg shadow-black/50 sm:right-6"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="outline-letter pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 text-8xl opacity-30 sm:right-4 sm:text-9xl"
+              >
+                {g.name.charAt(0)}
+              </span>
+            )}
 
             <span className="pill-accent relative">À essayer</span>
-            <span className="relative truncate text-lg font-bold sm:text-2xl">
+            <span className={`relative truncate text-lg font-bold sm:text-2xl ${g.image_url ? "max-w-[55%]" : ""}`}>
               {g.name}
             </span>
             <span className="pill relative">{g.genre}</span>
