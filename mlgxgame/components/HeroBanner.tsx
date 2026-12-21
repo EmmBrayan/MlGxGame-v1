@@ -17,7 +17,8 @@ type Props = {
 // Un panneau qui change tout seul, ou quand tu glisses le doigt, ou quand tu
 // cliques sur les points ou les flèches. Celui qui part glisse en s'effaçant,
 // le suivant arrive du côté opposé.
-export default function HeroBanner({ slides, compact = false, firstIsH1 = false }: Props) {
+export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
+  const compact = false; // même taille sur toutes les pages
   const n = slides.length;
   const [state, setState] = useState({ current: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
@@ -73,6 +74,7 @@ export default function HeroBanner({ slides, compact = false, firstIsH1 = false 
         startX.current = null;
       }}
     >
+      <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#ffffff22_1px,transparent_1px)] [background-size:18px_18px] [-webkit-mask-image:linear-gradient(to_left,black,transparent_70%)] [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
       {/* Tous les panneaux sont empilés : la hauteur est celle du plus grand */}
       <div className="grid">
         {slides.map((s, i) => {
@@ -113,7 +115,7 @@ export default function HeroBanner({ slides, compact = false, firstIsH1 = false 
                   alt=""
                   width={240}
                   height={170}
-                  className="pointer-events-none absolute right-2 top-1/2 h-[115%] w-auto -translate-y-1/2 opacity-[0.09] sm:right-16"
+                  className="pointer-events-none absolute -right-2 top-1/2 h-[105%] w-auto -translate-y-1/2 opacity-[0.13] [-webkit-mask-image:linear-gradient(to_left,black_30%,transparent_80%)] [mask-image:linear-gradient(to_left,black_30%,transparent_80%)] sm:-right-4"
                 />
               )}
 
