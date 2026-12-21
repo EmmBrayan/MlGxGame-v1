@@ -9,7 +9,7 @@ export type Slide = {
   href: string; // où mène un clic sur le panneau
   icon?: string; // un grand symbole à droite
   logo?: boolean; // true = affiche le logo MLGxGame à droite
-  art?: "manette" | "pc" | "telephone"; // dessin discret en arrière-plan
+  art?: "manette" | "pc" | "telephone" | "navigateur" | "pc-telephone"; // dessin discret en arrière-plan
 };
 
 export const homeSlides: Slide[] = [
