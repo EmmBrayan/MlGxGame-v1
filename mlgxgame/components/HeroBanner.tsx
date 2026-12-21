@@ -76,7 +76,7 @@ export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
     >
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#ffffff22_1px,transparent_1px)] [background-size:18px_18px] [-webkit-mask-image:linear-gradient(to_left,black,transparent_70%)] [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
       {/* Tous les panneaux sont empilés : la hauteur est celle du plus grand */}
-      <div className="grid">
+            <div className="grid min-h-[11rem] sm:min-h-[12rem]">
         {slides.map((s, i) => {
           const active = i === state.current;
           const Title = i === 0 && firstIsH1 ? "h1" : "p";
