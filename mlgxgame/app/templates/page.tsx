@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ComingSoon from "@/components/ComingSoon";
-import PlatformPage from "@/components/PlatformPage";
 
 export const metadata: Metadata = {
   title: "Templates - MLGxGame",
