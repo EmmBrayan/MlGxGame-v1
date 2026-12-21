@@ -13,7 +13,8 @@ type Row = {
   featured: boolean;
   url: string | null;
   affiliate_url: string | null;
-  long_description: string | null
+  long_description: string | null;
+  image_url: string | null;
 };
 
 // Lit les jeux dans Supabase. Si ça échoue, on renvoie une liste vide.
@@ -48,6 +49,7 @@ export async function getGames(): Promise<Game[]> {
       url: r.url ?? undefined,
       long_description: r.long_description ?? undefined,
       affiliate_url: r.affiliate_url ?? undefined,
+      image_url: r.image_url ?? undefined,
     }));
   } catch {
     return [];
