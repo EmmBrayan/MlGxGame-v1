@@ -1,32 +1,14 @@
-import Link from "next/link";
 import ContinuePlaying from "@/components/ContinuePlaying";
 import GameTile from "@/components/GameTile";
 import GamesScroller from "@/components/GamesScroller";
 import { getGames } from "@/lib/games";
-import type { Game } from "@/data/games";
-
-// L'élément en plus, visible seulement sur grand écran (dès 1024 px)
-function Featured({ game }: { game: Game }) {
-  return (
-    <aside className="panel bar hidden w-80 shrink-0 flex-col justify-between p-5 lg:flex">
-      <div>
-        <span className="pill-accent">À la une</span>
-        <h3 className="mt-4 text-2xl font-bold tracking-tight">{game.name}</h3>
-        <p className="mt-1 text-sm text-foreground/50">{game.genre}</p>
-        <p className="mt-3 text-sm text-foreground/70">{game.description}</p>
-      </div>
-      <Link href={`/games/${game.slug}`} className="btn mt-4 w-full">
-        Jouer maintenant
-      </Link>
-    </aside>
-  );
-}
 
 export default async function PlayNow() {
   const games = await getGames();
   const browserGames = games.filter((g) => g.type === "navigateur");
-  const tiles = browserGames.slice(0, 4);
-  const featured = browserGames[0]; // change le numéro pour mettre un autre jeu à la une
+  // 6 carreaux au maximum : sur téléphone et tablette on n'en montre que 4,
+  // sur grand écran (dès 1024 px) les 2 autres apparaissent dans le même cadre
+  const tiles = browserGames.slice(0, 6);
 
   return (
     <section className="mt-14 sm:mt-16">
@@ -34,9 +16,12 @@ export default async function PlayNow() {
       <p className="section-text">Zéro téléchargement : un clic et tu joues.</p>
 
       <div className="mt-5 flex gap-3">
-        <div className="grid w-[40%] shrink-0 grid-cols-2 gap-2 sm:w-52 lg:w-72">
-          {tiles.map((g) => (
-            <GameTile key={g.slug} game={g} />
+        {/* Les carreaux : 2 colonnes sur petit écran, 3 sur grand écran */}
+        <div className="grid w-[44%] shrink-0 grid-cols-2 gap-2.5 sm:w-72 lg:w-[28rem] lg:grid-cols-3">
+          {tiles.map((g, i) => (
+            <div key={g.slug} className={i >= 4 ? "hidden lg:block" : ""}>
+              <GameTile game={g} />
+            </div>
           ))}
         </div>
 
@@ -45,8 +30,6 @@ export default async function PlayNow() {
             <GamesScroller games={browserGames} />
           </div>
         </div>
-
-        {featured && <Featured game={featured} />}
       </div>
 
       <ContinuePlaying list={browserGames} />
