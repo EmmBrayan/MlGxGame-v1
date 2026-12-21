@@ -59,7 +59,6 @@ export const homeSlides: Slide[] = [
     icon: "★",
   },
 ];
-];
 
 export const banners = {
   online: [
