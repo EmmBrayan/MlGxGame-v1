@@ -50,14 +50,19 @@ function Icon({ paths, className }: { paths: string[]; className: string }) {
   );
 }
 
+// Les 4 onglets de la barre du bas ("match" = pages qui allument l'onglet)
+const tabs = [
+  { href: "/", label: "Accueil", match: ["/"], icon: items[0].icon },
+  { href: "/online", label: "Jeux", match: ["/online", "/pc", "/mobile", "/downloads", "/games"], icon: items[1].icon },
+  { href: "/templates", label: "Templates", match: ["/templates"], icon: items[5].icon },
+  { href: "/boutique", label: "Boutique", match: ["/boutique"], icon: items[6].icon },
+];
+
 export default function NavBar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false); // la navigation est-elle ouverte ?
+  const [open, setOpen] = useState(false); // le menu "Plus" est-il ouvert ?
   const [aiOpen, setAiOpen] = useState(false); // le panneau IA est-il ouvert ?
-  // Faut-il estomper le haut et le bas de la liste ?
-  const [fade, setFade] = useState({ top: false, bottom: true });
 
-  // La touche Échap referme le menu
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -67,108 +72,97 @@ export default function NavBar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // À chaque défilement, on regarde s'il reste des entrées cachées en haut ou en bas
-  function onScroll(e: UIEvent<HTMLUListElement>) {
-    const el = e.currentTarget;
-    setFade({
-      top: el.scrollTop > 4,
-      bottom: el.scrollTop + el.clientHeight < el.scrollHeight - 4,
-    });
-  }
-
-  // Le dégradé qui fait disparaître les entrées aux bords
-  const mask = `linear-gradient(to bottom, ${fade.top ? "transparent" : "#000"} 0, #000 28px, #000 calc(100% - 28px), ${fade.bottom ? "transparent" : "#000"} 100%)`;
+  const isOn = (match: string[]) =>
+    match.some((m) => (m === "/" ? pathname === "/" : pathname.startsWith(m)));
 
   return (
     <>
       {/* Zone invisible : un appui à côté referme le menu */}
       {open && (
-        <div
-          className="fixed inset-0 z-30"
-          onClick={() => setOpen(false)}
-          aria-hidden="true"
-        />
+        <div className="fixed inset-0 z-30 bg-black/50" onClick={() => setOpen(false)} aria-hidden="true" />
       )}
 
-      <div className="pointer-events-none fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
-        {/* Le panneau qui sort */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex flex-col items-center gap-2 px-3">
+        {/* Le menu "Plus" : toutes les pages + l'assistant IA */}
         <div
           inert={!open}
-          className={`flex origin-bottom-right flex-col items-end gap-2 transition duration-200 ${
+          className={`w-full max-w-sm origin-bottom rounded-3xl border border-border bg-[#101015] p-2 shadow-2xl shadow-black/60 transition duration-200 ${
             open
               ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
               : "pointer-events-none translate-y-3 scale-95 opacity-0"
           }`}
         >
-          {/* La liste qui défile : environ 6 entrées visibles */}
-          <ul
-            onScroll={onScroll}
-            style={{ maskImage: mask, WebkitMaskImage: mask }}
-            className="flex max-h-[min(20rem,50vh)] flex-col items-end gap-2 overflow-y-auto overscroll-contain px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {items.map((item) => {
-              const active =
-                item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-
-              const style = item.home
-                ? "border-accent bg-accent text-white"
-                : active
-                  ? "border-accent/50 bg-card text-accent"
-                  : "border-border bg-card/95 text-foreground/80 hover:text-foreground";
-
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center gap-3 rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-medium shadow-lg shadow-black/40 backdrop-blur transition-colors ${style}`}
-                  >
-                    <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                        item.home ? "bg-white/20" : "bg-accent/10"
-                      }`}
-                    >
-                      <Icon paths={item.icon} className="h-5 w-5" />
-                    </span>
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="max-h-[min(24rem,60vh)] overflow-y-auto overscroll-contain">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 rounded-full px-3 py-2 text-sm font-medium text-foreground/80 transition hover:bg-[#1d1d24]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1d1d24] text-[#a78bfa]">
+                    <Icon paths={item.icon} className="h-5 w-5" />
+                  </span>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
-
-          {/* L'IA reste fixe sous la liste : toujours visible */}
           <button
             type="button"
             onClick={() => {
-              setOpen(false); // on referme la navigation
-              setAiOpen(true); // et on ouvre le panneau IA
+              setOpen(false);
+              setAiOpen(true);
             }}
-            className="mr-1 flex items-center gap-3 rounded-full border border-accent bg-card py-1.5 pl-1.5 pr-4 text-sm font-medium text-accent shadow-lg shadow-accent/30 backdrop-blur"
+            className="mt-1 flex w-full items-center gap-3 rounded-full bg-[#2c2540] px-3 py-2 text-sm font-medium text-white"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/30 text-[#a78bfa]">
               <Icon paths={aiIcon} className="h-5 w-5" />
             </span>
             Assistant IA
           </button>
         </div>
 
-        {/* Le bouton rond, toujours dans le coin */}
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-label={open ? "Fermer la navigation" : "Ouvrir la navigation"}
-          className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/40 ring-4 ring-background transition-transform hover:scale-105"
+        {/* La barre du bas */}
+        <nav
+          aria-label="Navigation principale"
+          className="pointer-events-auto flex w-full max-w-sm items-center gap-1 rounded-full border border-border bg-[#101015]/95 p-1.5 shadow-xl shadow-black/60 backdrop-blur"
         >
-          <Icon
-            paths={open ? ["M6 6l12 12M18 6L6 18"] : ["M4 7h16M4 12h16M4 17h16"]}
-            className="h-6 w-6"
-          />
-        </button>
+          {tabs.map((t) => {
+            const on = isOn(t.match);
+            return (
+              <Link
+                key={t.href}
+                href={t.href}
+                onClick={() => setOpen(false)}
+                aria-current={on ? "page" : undefined}
+                className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-medium transition-colors ${
+                  on ? "bg-[#2c2540] text-white" : "text-foreground/50 hover:text-foreground"
+                }`}
+              >
+                <Icon paths={t.icon} className={`h-5 w-5 ${on ? "text-[#a78bfa]" : ""}`} />
+                <span className="max-w-full truncate">{t.label}</span>
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setOpen((p) => !p)}
+            aria-expanded={open}
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[10px] font-medium transition-colors ${
+              open ? "bg-[#2c2540] text-white" : "text-foreground/50 hover:text-foreground"
+            }`}
+          >
+            <Icon
+              paths={open ? ["M6 6l12 12M18 6L6 18"] : ["M4 7h16M4 12h16M4 17h16"]}
+              className={`h-5 w-5 ${open ? "text-[#a78bfa]" : ""}`}
+            />
+            <span>Plus</span>
+          </button>
+        </nav>
       </div>
 
-      {/* Le panneau de l'assistant IA, au centre de l'écran */}
       <AssistantPanel open={aiOpen} onClose={() => setAiOpen(false)} />
     </>
   );
