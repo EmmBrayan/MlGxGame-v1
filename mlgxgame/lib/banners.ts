@@ -37,9 +37,28 @@ export const homeSlides: Slide[] = [
     text: "Sur PC et mobile, gratuit ou payant : on t'envoie vers la boutique officielle.",
     cta: "Voir les jeux à télécharger",
     href: "/downloads",
-    art: "pc-telephone",
+        art: "pc-telephone",
     icon: "↓",
   },
+  {
+    title: "Crée ton propre site",
+    highlight: "ton propre site",
+    text: "Des templates prêts à l'emploi pour lancer ton projet.",
+    cta: "Voir les templates",
+    href: "/templates",
+    art: "pc",
+    icon: "✦",
+  },
+  {
+    title: "Le confort du gamer",
+    highlight: "confort",
+    text: "Une sélection d'outils et de matériel pour mieux jouer.",
+    cta: "Voir la boutique",
+    href: "/boutique",
+    art: "manette",
+    icon: "★",
+  },
+];
 ];
 
 export const banners = {
