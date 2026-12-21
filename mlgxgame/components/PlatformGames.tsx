@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import GameGrid from "@/components/GameGrid";
+import GameCard from "@/components/GameCard";
+import GameTile from "@/components/GameTile";
 import type { Game } from "@/data/games";
 
 type Price = "tous" | "gratuit" | "payant";
@@ -70,13 +71,32 @@ export default function PlatformGames({ list }: { list: Game[] }) {
         )}
       </div>
 
-      <div className="mt-6">
+      {/* Le top : petits carreaux sur une ligne qu'on fait défiler */}
+      {ranked.length >= 3 && (
+        <section className="mt-8">
+          <h2 className="section-title">Top des jeux</h2>
+          <div className="-mx-4 mt-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:gap-3 [&::-webkit-scrollbar]:hidden">
+            {ranked.slice(0, 8).map((g, i) => (
+              <div key={g.slug} className="w-32 shrink-0 snap-start sm:w-40 lg:w-48">
+                <GameTile game={g} badge={`n°${i + 1}`} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Tous les jeux : grandes cartes horizontales (2 colonnes sur grand écran) */}
+      <div className="mt-8">
         {filtered.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-8 text-center text-foreground/60">
             Aucun jeu ne correspond à ces filtres.
           </p>
         ) : (
-                <GameGrid games={filtered} featured={ranked} />
+          <div className="grid gap-3 lg:grid-cols-2">
+            {ranked.map((g) => (
+              <GameCard key={g.slug} game={g} />
+            ))}
+          </div>
         )}
       </div>
     </>
