@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Slide } from "@/lib/banners";
+import type { L, Slide } from "@/lib/banners";
+import { useI18n } from "@/lib/use-i18n";
 
 const DELAY = 6000; // temps (ms) avant de passer au panneau suivant
 const SWIPE = 50; // distance minimale (px) d'un glissement du doigt
@@ -19,6 +20,8 @@ type Props = {
 // le suivant arrive du côté opposé.
 export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
   const compact = false; // même taille sur toutes les pages
+  const { locale, t, link } = useI18n();
+  const tr = (l: L) => l[locale]; // le texte dans la langue de la page
   const n = slides.length;
   const [state, setState] = useState({ current: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
@@ -80,12 +83,14 @@ export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
         {slides.map((s, i) => {
           const active = i === state.current;
           const Title = i === 0 && firstIsH1 ? "h1" : "p";
-          const parts = s.highlight ? s.title.split(s.highlight) : [s.title];
+          const title = tr(s.title);
+          const highlight = s.highlight ? tr(s.highlight) : undefined;
+          const parts = highlight ? title.split(highlight) : [title];
 
           return (
             <Link
-              key={s.href + s.title}
-              href={s.href}
+              key={s.href + s.title.fr}
+              href={link(s.href)}
               draggable={false}
               aria-hidden={!active}
               tabIndex={active ? 0 : -1}
@@ -126,14 +131,14 @@ export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
                   }`}
                 >
                   {parts[0]}
-                  {s.highlight && <span className="text-accent">{s.highlight}</span>}
+                  {highlight && <span className="text-accent">{highlight}</span>}
                   {parts[1]}
                 </Title>
                 <p className={`mt-1.5 text-foreground/70 ${compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"}`}>
-                  {s.text}
+                  {tr(s.text)}
                 </p>
                 <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent">
-                  {s.cta}
+                  {tr(s.cta)}
                   <span className="transition group-hover:translate-x-1">→</span>
                 </span>
               </div>
@@ -170,9 +175,9 @@ export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
         <div className="absolute bottom-3 left-5 z-20 flex gap-1.5 sm:left-8">
           {slides.map((s, i) => (
             <button
-              key={s.title}
+              key={s.title.fr}
               type="button"
-              aria-label={`Panneau ${i + 1}`}
+              aria-label={`${t.banner.panel} ${i + 1}`}
               onClick={() => goTo(i)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === state.current ? "w-6 bg-accent" : "w-1.5 bg-foreground/30 hover:bg-foreground/50"
@@ -187,7 +192,7 @@ export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
         <div className="absolute bottom-2.5 right-4 z-20 hidden gap-1.5 sm:flex">
           <button
             type="button"
-            aria-label="Panneau précédent"
+            aria-label={t.banner.prev}
             onClick={() => step(-1)}
             className="flex h-7 w-7 items-center justify-center rounded-md border border-border text-foreground/60 transition hover:border-accent hover:text-accent"
           >
@@ -195,7 +200,7 @@ export default function HeroBanner({ slides, firstIsH1 = false }: Props) {
           </button>
           <button
             type="button"
-            aria-label="Panneau suivant"
+            aria-label={t.banner.next}
             onClick={() => step(1)}
             className="flex h-7 w-7 items-center justify-center rounded-md border border-border text-foreground/60 transition hover:border-accent hover:text-accent"
           >
