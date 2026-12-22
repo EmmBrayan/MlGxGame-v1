@@ -19,6 +19,42 @@ const en: Messages = {
     assistant: "AI Assistant",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    main: "Main navigation",
+    navigation: "Navigation",
+    gamesMenu: "Games",
+    onlineShort: "Browser",
+    pcShort: "PC",
+    mobileShort: "Mobile",
+    allDownloads: "All downloads",
+    createAccount: "Create an account",
+    language: "Language",
+  },
+  footer: {
+    tagline: "Games picked to entertain in a healthy way.",
+    linksLabel: "Site links",
+    about: "About",
+    privacy: "Privacy",
+    terms: "Terms of use",
+    contact: "Contact",
+    legal:
+      "MLGxGame. Not affiliated with game publishers: the names and brands mentioned belong to their owners. Some links may be affiliate links.",
+  },
+  cookies: {
+    text: "We'd like to measure visits (anonymously) with Google Analytics to improve the site. You can decline, the site works the same.",
+    more: "Learn more",
+    refuse: "Decline",
+    accept: "Accept",
+    reset: "Change my cookie choice",
+  },
+  assistant: {
+    title: "AI Assistant",
+    text: "Your MLGxGame assistant will soon help you find the perfect game for your taste. It arrives in a future version.",
+    close: "Close",
+  },
+  banner: {
+    panel: "Panel",
+    prev: "Previous panel",
+    next: "Next panel",
   },
   common: {
     play: "Play",
@@ -40,7 +76,9 @@ const en: Messages = {
     noResult: "No game matches these filters.",
   },
   search: {
-    placeholder: "Search for a game…",
+    placeholder: "Search for a game...",
+    none: "No game found",
+    seeAll: "See all results",
   },
 };
 
