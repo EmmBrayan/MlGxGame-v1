@@ -72,6 +72,27 @@ const fr = {
     allGenres: "Tous les genres",
     allPrices: "Tous les prix",
     noResult: "Aucun jeu ne correspond à ces filtres.",
+    view: "Voir",
+  },
+  meta: {
+    title: "MLGxGame - jeux, templates et équipement gaming",
+    description:
+      "Découvre des jeux en ligne, des templates web et une sélection d'équipement pour gamers.",
+  },
+  home: {
+    explore: "Explorer",
+    chipOnline: "games en ligne",
+    chipPc: "games PC",
+    chipMobile: "games mobile",
+    chipTemplates: "Templates",
+    chipShop: "Boutique",
+    playNowTitle: "Joue maintenant",
+    playNowText: "Zéro téléchargement : un clic et tu joues.",
+    downloadTitle: "Télécharge et joue",
+    downloadText:
+      "Sur PC ou Android Ios , gratuit ou payant : on t'envoie vers la boutique officielle.",
+    pcGames: "games PC",
+    androidGames: "games Android",
   },
   search: {
     placeholder: "Rechercher un jeu...",
