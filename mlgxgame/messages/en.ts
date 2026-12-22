@@ -96,6 +96,73 @@ const en: Messages = {
     pcGames: "PC games",
     androidGames: "Android games",
   },
+  genres: {
+    Aventure: "Adventure",
+    Réflexion: "Brain",
+    Course: "Racing",
+    Sport: "Sports",
+    Stratégie: "Strategy",
+    Combat: "Fighting",
+    Plateforme: "Platformer",
+    Survie: "Survival",
+    "Bac à sable": "Sandbox",
+    Cartes: "Cards",
+    "Jeu de rôle": "RPG",
+    Musique: "Music",
+    Éducatif: "Educational",
+  },
+  pages: {
+    online: {
+      title: "Browser games",
+      metaTitle: "Free browser games - MLGxGame",
+      metaDescription: "All the games you can play right in your browser, with no download.",
+      intro:
+        "Zero downloads: one click and you play, right in your browser. Simple, fun games, picked to be enjoyed in a healthy way.",
+    },
+    pc: {
+      title: "PC games",
+      metaTitle: "PC games to download - MLGxGame",
+      metaDescription:
+        "A selection of PC games to download, free or paid, picked for healthy fun.",
+      intro:
+        "Games to download on your computer, free or paid. Each game is picked for the fun of playing, and we send you to the official store to install it.",
+    },
+    mobile: {
+      title: "Mobile games",
+      metaTitle: "Android and iPhone mobile games - MLGxGame",
+      metaDescription:
+        "A selection of phone games for Android and iPhone, free or paid, picked for healthy fun.",
+      intro:
+        "Games to download on your phone, for Android and iPhone, free or paid. Each game is picked for the fun of playing, and we send you to the official store to install it.",
+    },
+    downloads: {
+      title: "Games to download",
+      metaTitle: "Games to download - PC, Android and iPhone - MLGxGame",
+      metaDescription:
+        "All the games to download on PC, Android and iPhone, free or paid, picked for healthy fun.",
+      intro:
+        "All our games to install, on computer or phone, free or paid. Pick your platform on the PC games and Mobile games pages, or browse everything here: we always send you to the official store.",
+    },
+  },
+  gamePage: {
+    back: "← Back",
+    inBrowser: "In your browser",
+    toDownload: "To download",
+    presentation: "About this game",
+    titlePlay: "play online",
+    titleDownload: "download",
+  },
+  searchPage: {
+    title: "Search",
+    hint: "Type a game name or a genre in the top bar.",
+    resultsFor: "Results for",
+    qOpen: "“",
+    qClose: "”",
+    foundOne: "game found",
+    foundMany: "games found",
+    none: "No game found. Try another word, for example “puzzle” or “fps”.",
+    loading: "Searching...",
+  },
   search: {
     placeholder: "Search for a game...",
     none: "No game found",
