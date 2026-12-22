@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useI18n } from "@/lib/use-i18n";
+import { genreLabel } from "@/lib/game-text";
 import PlatformBadges from "@/components/PlatformBadges";
 import type { Game } from "@/data/games";
 
@@ -18,7 +19,7 @@ export default function GameTile({
   className = "aspect-square",
   onClick,
 }: Props) {
-  const { link } = useI18n();
+  const { locale, link } = useI18n();
   return (
     <Link
       href={link(`/games/${game.slug}`)}
@@ -56,7 +57,7 @@ export default function GameTile({
           </span>
         ) : (
           <span className="mt-1.5 hidden sm:block">
-            <span className="pill">{game.genre}</span>
+            <span className="pill">{genreLabel(game.genre, locale)}</span>
           </span>
         )}
       </span>
