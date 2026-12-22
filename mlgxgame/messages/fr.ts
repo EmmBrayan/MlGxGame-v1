@@ -17,6 +17,42 @@ const fr = {
     assistant: "Assistant IA",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
+    main: "Navigation principale",
+    navigation: "Navigation",
+    gamesMenu: "Games",
+    onlineShort: "En ligne",
+    pcShort: "PC",
+    mobileShort: "Mobile",
+    allDownloads: "Tous à télécharger",
+    createAccount: "Créer un compte",
+    language: "Langue",
+  },
+  footer: {
+    tagline: "Des jeux choisis pour divertir sainement.",
+    linksLabel: "Liens du site",
+    about: "À propos",
+    privacy: "Confidentialité",
+    terms: "Conditions d'utilisation",
+    contact: "Contact",
+    legal:
+      "MLGxGame. Non affilié aux éditeurs de jeux : les noms et marques cités appartiennent à leurs propriétaires. Certains liens pourront être des liens d'affiliation.",
+  },
+  cookies: {
+    text: "On aimerait mesurer les visites (anonymement) avec Google Analytics pour améliorer le site. Tu peux refuser, le site marche pareil.",
+    more: "En savoir plus",
+    refuse: "Refuser",
+    accept: "Accepter",
+    reset: "Modifier mon choix sur les cookies",
+  },
+  assistant: {
+    title: "Assistant IA",
+    text: "Ton assistant MLGxGame t'aidera bientôt à trouver le jeu parfait, selon tes goûts. Il arrive dans une prochaine version.",
+    close: "Fermer",
+  },
+  banner: {
+    panel: "Panneau",
+    prev: "Panneau précédent",
+    next: "Panneau suivant",
   },
   common: {
     play: "Jouer",
@@ -38,7 +74,9 @@ const fr = {
     noResult: "Aucun jeu ne correspond à ces filtres.",
   },
   search: {
-    placeholder: "Rechercher un jeu…",
+    placeholder: "Rechercher un jeu...",
+    none: "Aucun jeu trouvé",
+    seeAll: "Voir tous les résultats",
   },
 };
 
