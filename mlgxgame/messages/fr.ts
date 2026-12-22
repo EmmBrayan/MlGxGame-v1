@@ -94,6 +94,60 @@ const fr = {
     pcGames: "games PC",
     androidGames: "games Android",
   },
+  genres: {} as Record<string, string>, // le français est le texte d'origine
+  pages: {
+    online: {
+      title: "Jeux en ligne",
+      metaTitle: "Jeux en ligne gratuits - MLGxGame",
+      metaDescription:
+        "Tous les jeux jouables directement dans ton navigateur, sans téléchargement.",
+      intro:
+        "Zéro téléchargement : un clic et tu joues, directement dans ton navigateur. Des jeux simples et amusants, choisis pour se divertir sainement.",
+    },
+    pc: {
+      title: "Jeux PC",
+      metaTitle: "Jeux PC à télécharger - MLGxGame",
+      metaDescription:
+        "Une sélection de jeux à télécharger sur PC, gratuits ou payants, choisis pour s'amuser sainement.",
+      intro:
+        "Des jeux à télécharger sur ordinateur, gratuits ou payants. Chaque jeu est choisi pour le plaisir de jouer, et on t'envoie vers la boutique officielle pour l'installer.",
+    },
+    mobile: {
+      title: "Jeux mobile",
+      metaTitle: "Jeux mobile Android et iPhone - MLGxGame",
+      metaDescription:
+        "Une sélection de jeux pour téléphone, sur Android et iPhone, gratuits ou payants, choisis pour s'amuser sainement.",
+      intro:
+        "Des jeux à télécharger sur ton téléphone, sur Android et iPhone, gratuits ou payants. Chaque jeu est choisi pour le plaisir de jouer, et on t'envoie vers la boutique officielle pour l'installer.",
+    },
+    downloads: {
+      title: "Jeux à télécharger",
+      metaTitle: "Jeux à télécharger - PC, Android et iPhone - MLGxGame",
+      metaDescription:
+        "Tous les jeux à télécharger sur PC, Android et iPhone, gratuits ou payants, choisis pour s'amuser sainement.",
+      intro:
+        "Tous nos jeux à installer, sur ordinateur comme sur téléphone, gratuits ou payants. Choisis ta plateforme sur les pages Jeux PC et Jeux mobile, ou parcours tout ici : on t'envoie toujours vers la boutique officielle.",
+    },
+  },
+  gamePage: {
+    back: "← Retour",
+    inBrowser: "Dans le navigateur",
+    toDownload: "À télécharger",
+    presentation: "Présentation",
+    titlePlay: "jouer en ligne",
+    titleDownload: "télécharger",
+  },
+  searchPage: {
+    title: "Recherche",
+    hint: "Tape le nom d'un jeu ou un genre dans la barre du haut.",
+    resultsFor: "Résultats pour",
+    qOpen: "« ",
+    qClose: " »",
+    foundOne: "jeu trouvé",
+    foundMany: "jeux trouvés",
+    none: "Aucun jeu trouvé. Essaie un autre mot, par exemple « puzzle » ou « fps ».",
+    loading: "Recherche...",
+  },
   search: {
     placeholder: "Rechercher un jeu...",
     none: "Aucun jeu trouvé",
