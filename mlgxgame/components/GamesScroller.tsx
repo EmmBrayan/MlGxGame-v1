@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Game } from "@/data/games";
+import { useI18n } from "@/lib/use-i18n";
 
 const DELAY = 3500; // temps (ms) pendant lequel un jeu reste affiché
 
 // Un jeu à la fois : il grandit un peu en arrivant, reste un moment,
 // puis grossit encore en disparaissant pendant que le suivant arrive.
 export default function GamesScroller({ games }: { games: Game[] }) {
+  const { t, link } = useI18n();
   const [state, setState] = useState({ current: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
 
@@ -40,7 +42,7 @@ export default function GamesScroller({ games }: { games: Game[] }) {
         return (
           <Link
             key={g.slug}
-            href={`/games/${g.slug}`}
+            href={link(`/games/${g.slug}`)}
             aria-hidden={!active}
             tabIndex={active ? 0 : -1}
             className={`absolute inset-0 flex flex-col justify-center gap-1.5 overflow-hidden rounded-lg px-3 transition duration-700 ease-out sm:gap-2 sm:px-6 ${
@@ -69,7 +71,7 @@ export default function GamesScroller({ games }: { games: Game[] }) {
               </span>
             )}
 
-            <span className="pill-accent relative">À essayer</span>
+            <span className="pill-accent relative">{t.common.tryIt}</span>
             <span className={`relative truncate text-lg font-bold sm:text-2xl ${g.image_url ? "max-w-[55%]" : ""}`}>
               {g.name}
             </span>
@@ -77,7 +79,7 @@ export default function GamesScroller({ games }: { games: Game[] }) {
             <span className="relative line-clamp-2 hidden max-w-md text-sm text-foreground/70 sm:block">
               {g.description}
             </span>
-            <span className="btn relative mt-1 w-max">Jouer →</span>
+            <span className="btn relative mt-1 w-max">{t.common.play} →</span>
           </Link>
         );
       })}
