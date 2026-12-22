@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useI18n } from "@/lib/use-i18n";
 import PlatformBadges from "@/components/PlatformBadges";
 import type { Game } from "@/data/games";
 
@@ -15,9 +18,10 @@ export default function GameTile({
   className = "aspect-square",
   onClick,
 }: Props) {
+  const { link } = useI18n();
   return (
     <Link
-      href={`/games/${game.slug}`}
+      href={link(`/games/${game.slug}`)}
       onClick={onClick}
       className={`tile ${className}`}
     >
