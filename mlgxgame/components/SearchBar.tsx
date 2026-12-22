@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Game } from "@/data/games";
 import { searchGames } from "@/lib/search";
+import { useI18n } from "@/lib/use-i18n";
 
 const MAX_RESULTS = 5; // nombre de jeux proposés dans la liste
 
 export default function SearchBar({ games }: { games: Game[] }) {
   const router = useRouter();
+  const { t, link } = useI18n();
   const boxRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(""); // ce que la personne a tapé
   const [open, setOpen] = useState(false); // la liste est-elle visible ?
@@ -38,7 +40,7 @@ export default function SearchBar({ games }: { games: Game[] }) {
     e.preventDefault();
     const q = query.trim();
     if (!q) return;
-    router.push(`/recherche?q=${encodeURIComponent(q)}`);
+    router.push(link(`/recherche?q=${encodeURIComponent(q)}`));
     close();
   };
 
@@ -69,7 +71,7 @@ export default function SearchBar({ games }: { games: Game[] }) {
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => e.key === "Escape" && close()}
           enterKeyHint="search"
-          placeholder="Rechercher un jeu..."
+          placeholder={t.search.placeholder}
           className="h-10 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm outline-none transition placeholder:text-foreground/40 focus:border-accent"
         />
       </form>
@@ -79,13 +81,13 @@ export default function SearchBar({ games }: { games: Game[] }) {
         <ul className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-border bg-card shadow-lg">
           {results.length === 0 ? (
             <li className="px-4 py-3 text-sm text-foreground/60">
-              Aucun jeu trouvé
+              {t.search.none}
             </li>
           ) : (
             results.map((g) => (
               <li key={g.slug}>
                 <Link
-                  href={`/games/${g.slug}`}
+                  href={link(`/games/${g.slug}`)}
                   onClick={close}
                   className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition hover:bg-background hover:text-accent"
                 >
@@ -101,11 +103,11 @@ export default function SearchBar({ games }: { games: Game[] }) {
           {/* Lien vers la page de résultats complète */}
           <li className="border-t border-border">
             <Link
-              href={`/recherche?q=${encodeURIComponent(query.trim())}`}
+              href={link(`/recherche?q=${encodeURIComponent(query.trim())}`)}
               onClick={close}
               className="block px-4 py-3 text-sm font-medium text-accent transition hover:bg-background"
             >
-              Voir tous les résultats{all.length > 0 ? ` (${all.length})` : ""}
+              {t.search.seeAll}{all.length > 0 ? ` (${all.length})` : ""}
             </Link>
           </li>
         </ul>
