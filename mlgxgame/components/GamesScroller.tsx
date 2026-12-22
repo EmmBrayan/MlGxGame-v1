@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Game } from "@/data/games";
 import { useI18n } from "@/lib/use-i18n";
+import { genreLabel, gameDescription } from "@/lib/game-text";
 
 const DELAY = 3500; // temps (ms) pendant lequel un jeu reste affiché
 
 // Un jeu à la fois : il grandit un peu en arrivant, reste un moment,
 // puis grossit encore en disparaissant pendant que le suivant arrive.
 export default function GamesScroller({ games }: { games: Game[] }) {
-  const { t, link } = useI18n();
+  const { locale, t, link } = useI18n();
   const [state, setState] = useState({ current: 0, previous: -1 });
   const [paused, setPaused] = useState(false);
 
@@ -75,9 +76,9 @@ export default function GamesScroller({ games }: { games: Game[] }) {
             <span className={`relative truncate text-lg font-bold sm:text-2xl ${g.image_url ? "max-w-[55%]" : ""}`}>
               {g.name}
             </span>
-            <span className="pill relative">{g.genre}</span>
+            <span className="pill relative">{genreLabel(g.genre, locale)}</span>
             <span className="relative line-clamp-2 hidden max-w-md text-sm text-foreground/70 sm:block">
-              {g.description}
+              {gameDescription(g, locale)}
             </span>
             <span className="btn relative mt-1 w-max">{t.common.play} →</span>
           </Link>
