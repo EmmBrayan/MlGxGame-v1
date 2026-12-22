@@ -17,7 +17,12 @@ const IGNORED = new Set([
 
 // Les mots qui décrivent un jeu, en plus de son nom, son genre et sa description
 function keywords(g: Game): string[] {
-  const k = [...words(g.name), ...words(g.genre), ...words(g.description)];
+  const k = [
+    ...words(g.name),
+    ...words(g.genre),
+    ...words(g.description),
+    ...words(g.description_en ?? ""), // les mots anglais aussi
+  ];
 
   if (g.type === "navigateur") {
     k.push("en", "ligne", "online", "navigateur", "gratuit", "free");
