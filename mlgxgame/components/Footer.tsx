@@ -1,13 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import Year from "@/components/Year";
-
-const links = [
-  { href: "/a-propos", label: "À propos" },
-  { href: "/confidentialite", label: "Confidentialité" },
-  { href: "/conditions", label: "Conditions d'utilisation" },
-];
+import { useI18n } from "@/lib/use-i18n";
 
 export default function Footer() {
+  const { t, link: to } = useI18n();
+  const links = [
+    { href: "/a-propos", label: t.footer.about },
+    { href: "/confidentialite", label: t.footer.privacy },
+    { href: "/conditions", label: t.footer.terms },
+  ];
 
   return (
     <footer className="mt-12 border-t border-border">
@@ -16,36 +19,34 @@ export default function Footer() {
           <div className="max-w-md">
             <p className="font-semibold text-foreground">MLGxGame</p>
             <p className="mt-2 text-sm text-foreground/60">
-              Des jeux choisis pour divertir sainement.
+              {t.footer.tagline}
             </p>
           </div>
 
           <nav
-            aria-label="Liens du site"
+            aria-label={t.footer.linksLabel}
             className="flex flex-col gap-2 text-sm text-foreground/70"
           >
-            {links.map((link) => (
+            {links.map((l) => (
               <Link
-                key={link.href}
-                href={link.href}
+                key={l.href}
+                href={to(l.href)}
                 className="hover:text-accent"
               >
-                {link.label}
+                {l.label}
               </Link>
             ))}
             <a
               href="mailto:emmbrayan145@gmail.com"
               className="hover:text-accent"
             >
-              Contact
+              {t.footer.contact}
             </a>
           </nav>
         </div>
 
         <p className="mt-8 border-t border-border pt-6 text-xs leading-relaxed text-foreground/50">
-          © <Year /> MLGxGame. Non affilié aux éditeurs de jeux : les noms et
-          marques cités appartiennent à leurs propriétaires. Certains liens
-          pourront être des liens d&apos;affiliation.
+          © <Year /> {t.footer.legal}
         </p>
       </div>
     </footer>
