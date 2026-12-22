@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useI18n } from "@/lib/use-i18n";
 
 type Props = {
   open: boolean; // le panneau est-il ouvert ?
@@ -9,6 +10,7 @@ type Props = {
 
 export default function AssistantPanel({ open, onClose }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const { t } = useI18n();
 
   // À l'ouverture : le bouton "Fermer" prend le focus
   useEffect(() => {
@@ -64,7 +66,7 @@ export default function AssistantPanel({ open, onClose }: Props) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={t.assistant.close}
             className="flex h-9 w-9 items-center justify-center rounded-full text-foreground/60 transition hover:bg-background hover:text-foreground"
           >
             <svg
@@ -81,14 +83,13 @@ export default function AssistantPanel({ open, onClose }: Props) {
         </div>
 
         <h2 id="assistant-title" className="mt-4 text-xl font-bold tracking-tight">
-          Assistant IA
+          {t.assistant.title}
         </h2>
         <span className="mt-2 inline-block rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
-          Bientôt disponible
+          {t.common.soon}
         </span>
         <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-          Ton assistant MLGxGame t&apos;aidera bientôt à trouver le jeu parfait,
-          selon tes goûts. Il arrive dans une prochaine version.
+          {t.assistant.text}
         </p>
 
         <button
@@ -97,7 +98,7 @@ export default function AssistantPanel({ open, onClose }: Props) {
           onClick={onClose}
           className="mt-6 w-full rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
         >
-          Fermer
+          {t.assistant.close}
         </button>
       </div>
     </div>
