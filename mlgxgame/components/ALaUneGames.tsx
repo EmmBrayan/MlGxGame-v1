@@ -3,10 +3,11 @@
 import Link from "next/link";
 import type { Game } from "@/data/games";
 import { useI18n } from "@/lib/use-i18n";
+import { genreLabel, gameDescription } from "@/lib/game-text";
 
 // La carte "À la une" : immobile, mais avec le même look que les cartes qui défilent
 export default function ALaUneGames({ game }: { game: Game }) {
-  const { t, link } = useI18n();
+  const { locale, t, link } = useI18n();
   return (
     <Link
       href={link(`/games/${game.slug}`)}
@@ -34,9 +35,9 @@ export default function ALaUneGames({ game }: { game: Game }) {
       <span className={`relative truncate text-lg font-bold sm:text-2xl ${game.image_url ? "max-w-[55%]" : ""}`}>
         {game.name}
       </span>
-      <span className="pill relative">{game.genre}</span>
+      <span className="pill relative">{genreLabel(game.genre, locale)}</span>
       <span className="relative line-clamp-2 hidden max-w-md text-sm text-foreground/70 sm:block">
-        {game.description}
+        {gameDescription(game, locale)}
       </span>
       <span className="btn relative mt-1 w-max">
         {game.type === "navigateur" ? `${t.common.play} →` : `${t.common.view} →`}
