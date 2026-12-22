@@ -2,28 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import SearchBar from "@/components/SearchBar";
 import type { Game } from "@/data/games";
-
-// Le menu : une entrée peut avoir un sous-menu ("children")
-const links = [
-  { label: "Accueil", href: "/" },
-  {
-    label: "Games",
-    href: "/online",
-    children: [
-      { label: "En ligne", href: "/online" },
-      { label: "PC", href: "/pc" },
-      { label: "Mobile", href: "/mobile" },
-      { label: "Tous à télécharger", href: "/downloads" },
-    ],
-  },
-  { label: "Templates", href: "/templates" },
-  { label: "Boutique", href: "/boutique" },
-  { label: "Discussion", href: "/discussion" },
-];
+import { useI18n } from "@/lib/use-i18n";
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -50,7 +32,7 @@ const itemBase =
   "flex w-full items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition";
 
 export default function Header({ games }: { games: Game[] }) {
-  const pathname = usePathname();
+  const { locale, prefix, path, t, link } = useI18n();
   const [open, setOpen] = useState(false); // le menu est-il ouvert ?
   const [gamesOpen, setGamesOpen] = useState(false); // le sous-menu "games" est-il ouvert ?
 
@@ -67,9 +49,28 @@ export default function Header({ games }: { games: Game[] }) {
     };
   }, [open]);
 
+  // Le menu : une entrée peut avoir un sous-menu ("children")
+  const links = [
+    { label: t.nav.home, href: "/" },
+    {
+      label: t.nav.gamesMenu,
+      href: "/online",
+      children: [
+        { label: t.nav.onlineShort, href: "/online" },
+        { label: t.nav.pcShort, href: "/pc" },
+        { label: t.nav.mobileShort, href: "/mobile" },
+        { label: t.nav.allDownloads, href: "/downloads" },
+      ],
+    },
+    { label: t.nav.templates, href: "/templates" },
+    { label: t.nav.shop, href: "/boutique" },
+    { label: t.nav.discussion, href: "/discussion" },
+  ];
+  const otherLocale = locale === "fr" ? "en" : "fr";
+
   // La page courante est-elle celle de ce lien ?
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/" ? path === "/" : path.startsWith(href);
 
   return (
     <>
@@ -78,14 +79,14 @@ export default function Header({ games }: { games: Game[] }) {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
               onClick={() => setOpen((prev) => !prev)}
               className={iconButton}
             >
               <MenuIcon open={open} />
             </button>
-            <Link href="/" className="text-base font-bold tracking-tight">
+            <Link href={link("/")} className="text-base font-bold tracking-tight">
               MLG<span className="text-accent">x</span>Game
             </Link>
           </div>
@@ -94,16 +95,16 @@ export default function Header({ games }: { games: Game[] }) {
 
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Link
-              href="/connexion"
+              href={link("/connexion")}
               className="flex h-10 items-center rounded-full px-2.5 text-sm font-medium text-foreground/70 transition hover:text-foreground"
             >
-              Connexion
+              {t.nav.login}
             </Link>
             <Link
-              href="/inscription"
+              href={link("/inscription")}
               className="flex h-10 items-center rounded-full bg-accent px-3.5 text-sm font-semibold text-white transition hover:opacity-90"
             >
-              Inscription
+              {t.nav.signup}
             </Link>
           </div>
         </div>
@@ -127,7 +128,7 @@ export default function Header({ games }: { games: Game[] }) {
         <div className="flex justify-end">
           <button
             type="button"
-            aria-label="Fermer le menu"
+            aria-label={t.nav.closeMenu}
             onClick={() => setOpen(false)}
             className={iconButton}
           >
@@ -138,7 +139,7 @@ export default function Header({ games }: { games: Game[] }) {
         {/* Les entrées du menu */}
         <nav className="mt-4 flex flex-1 flex-col gap-1 overflow-y-auto">
           <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-widest text-foreground/40">
-            Navigation
+            {t.nav.navigation}
           </p>
 
           {links.map((l) =>
@@ -182,7 +183,7 @@ export default function Header({ games }: { games: Game[] }) {
                       {l.children.map((c) => (
                         <Link
                           key={c.href}
-                          href={c.href}
+                          href={link(c.href)}
                           onClick={() => setOpen(false)}
                           className={`rounded-lg px-3 py-2.5 text-sm transition ${
                             isActive(c.href)
@@ -200,7 +201,7 @@ export default function Header({ games }: { games: Game[] }) {
             ) : (
               <Link
                 key={l.href}
-                href={l.href}
+                href={link(l.href)}
                 onClick={() => setOpen(false)}
                 className={`${itemBase} ${
                   isActive(l.href)
@@ -218,19 +219,30 @@ export default function Header({ games }: { games: Game[] }) {
         <div className="mt-4 border-t border-border pt-4">
           {/* Plus tard : si la personne est connectée, on affichera ici son profil à la place de ces deux boutons */}
           <Link
-            href="/connexion"
+            href={link("/connexion")}
             onClick={() => setOpen(false)}
             className="flex h-11 w-full items-center justify-center rounded-xl bg-accent text-sm font-semibold text-white transition hover:opacity-90"
           >
-            Connexion
+            {t.nav.login}
           </Link>
           <Link
-            href="/inscription"
+            href={link("/inscription")}
             onClick={() => setOpen(false)}
             className="mt-2 flex h-11 w-full items-center justify-center rounded-xl border border-border text-sm font-medium text-foreground/80 transition hover:border-accent/60 hover:text-accent"
           >
-            Créer un compte
+            {t.nav.createAccount}
           </Link>
+
+          {/* Le choix de la langue : seulement sur les pages /fr et /en */}
+          {prefix && (
+            <Link
+              href={`/${otherLocale}${path === "/" ? "" : path}`}
+              onClick={() => setOpen(false)}
+              className="mt-2 flex h-11 w-full items-center justify-center rounded-xl border border-border text-sm font-medium text-foreground/80 transition hover:border-accent/60 hover:text-accent"
+            >
+              {t.nav.language} : {otherLocale === "en" ? "English" : "Français"}
+            </Link>
+          )}
 
           <div className="mt-5 flex items-center gap-2.5 px-1">
             <Image src="/logo.svg" alt="" width={32} height={32} />
