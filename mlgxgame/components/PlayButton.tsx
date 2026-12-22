@@ -1,15 +1,19 @@
+"use client";
+
 import type { Game } from "@/data/games";
+import { useI18n } from "@/lib/use-i18n";
 
 type Props = { game: Game; className: string };
 
 export default function PlayButton({ game, className }: Props) {
-  const label = game.type === "navigateur" ? "Jouer" : "Télécharger";
+  const { t } = useI18n();
+  const label = game.type === "navigateur" ? t.common.play : t.common.download;
   const href = game.affiliate_url ?? game.url;
 
   // Pas de lien : bouton grisé
   if (!href) {
     return (
-      <button type="button" disabled title="Bientôt disponible" className={`${className} opacity-60`}>
+      <button type="button" disabled title={t.common.soon} className={`${className} opacity-60`}>
         {label}
       </button>
     );
