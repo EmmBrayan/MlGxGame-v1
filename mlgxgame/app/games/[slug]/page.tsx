@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getGames } from "@/lib/games";
-import PlayButton from "@/components/PlayButton";
+import GamePageContent from "@/components/GamePageContent";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,65 +32,5 @@ export default async function GamePage({ params }: Props) {
     const game = games.find((g) => g.slug === slug);
     if (!game) notFound(); // jeu inconnu : page 404
 
-    const isBrowser = game.type === "navigateur";
-
-    return (
-        <main className="mx-auto w-full max-w-[1600px] px-4 py-6">
-            <Link href="/" className="text-sm text-foreground/60 hover:text-foreground">
-                ← Retour
-            </Link>
-
-            <div className="mt-6 flex flex-col gap-6 sm:flex-row">
-                {/* Grande vignette avec la première lettre */}
-            <div className="panel bar outline-letter flex aspect-square w-40 shrink-0 items-center justify-center text-7xl sm:w-56 sm:text-8xl">
-              {game.name[0]}
-                </div>
-
-                <div className="max-w-3xl">
-                    <h1 className="text-3xl font-bold text-foreground">{game.name}</h1>
-                    <p className="mt-1 text-foreground/60">{game.genre}</p>
-
-                    {/* Petites étiquettes */}
-                    <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                        <span className="rounded-full border border-border px-3 py-1 text-foreground/80">
-                            {isBrowser ? "Dans le navigateur" : "À télécharger"}
-                        </span>
-                        {game.platforms?.map((p) => (
-                            <span
-                                key={p}
-                                className="rounded-full bg-accent/15 px-3 py-1 text-accent"
-                            >
-                                {p === "pc" ? "PC" : p === "ios" ? "iPhone" : "Android"}
-                            </span>
-                        ))}
-                        {game.price && (
-                            <span className="rounded-full border border-border px-3 py-1 text-foreground/80">
-                                {game.price === "gratuit" ? "Gratuit" : "Payant"}
-                            </span>
-                        )}
-                    </div>
-
-                                        <p className="mt-6 leading-relaxed text-foreground/80">
-                        {game.description}
-                    </p>
-                    {game.long_description && (
-                        <>
-                            <h2 className="mt-6 text-xl font-semibold text-foreground">
-                                Présentation
-                            </h2>
-                            <p className="mt-2 leading-relaxed text-foreground/70">
-                                {game.long_description}
-                            </p>
-                        </>
-                    )}
-
-                                        <PlayButton
-                        game={game}
-                        className="btn mt-8"
-                    />
-                
-                </div>
-            </div>
-        </main>
-    );
+    return <GamePageContent game={game} locale="fr" />;
 }
