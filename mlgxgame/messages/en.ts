@@ -74,6 +74,27 @@ const en: Messages = {
     allGenres: "All genres",
     allPrices: "All prices",
     noResult: "No game matches these filters.",
+    view: "View",
+  },
+  meta: {
+    title: "MLGxGame - games, templates and gaming gear",
+    description:
+      "Discover browser games, web templates and a selection of gear for gamers.",
+  },
+  home: {
+    explore: "Explore",
+    chipOnline: "browser games",
+    chipPc: "PC games",
+    chipMobile: "mobile games",
+    chipTemplates: "Templates",
+    chipShop: "Shop",
+    playNowTitle: "Play now",
+    playNowText: "Zero downloads: one click and you play.",
+    downloadTitle: "Download and play",
+    downloadText:
+      "On PC, Android or iOS, free or paid: we send you to the official store.",
+    pcGames: "PC games",
+    androidGames: "Android games",
   },
   search: {
     placeholder: "Search for a game...",
