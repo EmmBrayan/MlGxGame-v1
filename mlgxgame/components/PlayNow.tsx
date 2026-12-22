@@ -2,8 +2,10 @@ import ContinuePlaying from "@/components/ContinuePlaying";
 import GameTile from "@/components/GameTile";
 import GamesScroller from "@/components/GamesScroller";
 import { getGames } from "@/lib/games";
+import { defaultLocale, getMessages, type Locale } from "@/lib/i18n";
 
-export default async function PlayNow() {
+export default async function PlayNow({ locale = defaultLocale }: { locale?: Locale }) {
+  const t = getMessages(locale);
   const games = await getGames();
   const browserGames = games.filter((g) => g.type === "navigateur");
   // 6 carreaux au maximum : sur téléphone et tablette on n'en montre que 4,
@@ -12,8 +14,8 @@ export default async function PlayNow() {
 
   return (
     <section className="mt-14 sm:mt-16">
-      <h2 className="section-title">Joue maintenant</h2>
-      <p className="section-text">Zéro téléchargement : un clic et tu joues.</p>
+      <h2 className="section-title">{t.home.playNowTitle}</h2>
+      <p className="section-text">{t.home.playNowText}</p>
 
       <div className="mt-5 flex gap-3">
         {/* Les carreaux : 2 colonnes sur petit écran, 3 sur grand écran */}
