@@ -4,6 +4,8 @@ import { useState } from "react";
 import GameCard from "@/components/GameCard";
 import GameTile from "@/components/GameTile";
 import type { Game } from "@/data/games";
+import { useI18n } from "@/lib/use-i18n";
+import { genreLabel } from "@/lib/game-text";
 
 type Price = "tous" | "gratuit" | "payant";
 
@@ -16,6 +18,7 @@ const chip = (active: boolean) =>
   }`;
 
 export default function PlatformGames({ list }: { list: Game[] }) {
+  const { locale, t } = useI18n();
   const [price, setPrice] = useState<Price>("tous");
   const [genre, setGenre] = useState("tous");
 
@@ -49,7 +52,7 @@ export default function PlatformGames({ list }: { list: Game[] }) {
                 onClick={() => setPrice(p)}
                 className={chip(price === p)}
               >
-                {p === "tous" ? "Tous les prix" : p === "gratuit" ? "Gratuit" : "Payant"}
+                {p === "tous" ? t.common.allPrices : p === "gratuit" ? t.common.free : t.common.paid}
               </button>
             ))}
           </div>
@@ -64,7 +67,7 @@ export default function PlatformGames({ list }: { list: Game[] }) {
                 onClick={() => setGenre(g)}
                 className={chip(genre === g)}
               >
-                {g === "tous" ? "Tous les genres" : g}
+                {g === "tous" ? t.common.allGenres : genreLabel(g, locale)}
               </button>
             ))}
           </div>
@@ -74,11 +77,11 @@ export default function PlatformGames({ list }: { list: Game[] }) {
       {/* Le top : petits carreaux sur une ligne qu'on fait défiler */}
       {ranked.length >= 3 && (
         <section className="mt-8">
-          <h2 className="section-title">Top des jeux</h2>
+          <h2 className="section-title">{t.common.topGames}</h2>
           <div className="-mx-4 mt-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:gap-3 [&::-webkit-scrollbar]:hidden">
             {ranked.slice(0, 8).map((g, i) => (
               <div key={g.slug} className="w-32 shrink-0 snap-start sm:w-40 lg:w-48">
-                <GameTile game={g} badge={`n°${i + 1}`} />
+                <GameTile game={g} badge={`${locale === "en" ? "#" : "n°"}${i + 1}`} />
               </div>
             ))}
           </div>
@@ -89,7 +92,7 @@ export default function PlatformGames({ list }: { list: Game[] }) {
       <div className="mt-8">
         {filtered.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border p-8 text-center text-foreground/60">
-            Aucun jeu ne correspond à ces filtres.
+            {t.common.noResult}
           </p>
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
