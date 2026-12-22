@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { useI18n } from "@/lib/use-i18n";
 
 export default function LastCard({
   href,
-  label = "Plus de jeux",
+  label,
 }: {
   href: string;
   label?: string;
 }) {
+  const { t } = useI18n();
   return (
     <Link
       href={href}
@@ -15,7 +19,7 @@ export default function LastCard({
       <span className="flex h-10 w-10 items-center justify-center rounded-full border border-current text-2xl leading-none">
         +
       </span>
-      <span className="text-xs font-medium">{label}</span>
+      <span className="text-xs font-medium">{label ?? t.common.moreGames}</span>
     </Link>
   );
 }
