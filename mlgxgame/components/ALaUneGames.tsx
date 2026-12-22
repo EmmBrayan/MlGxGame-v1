@@ -1,11 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import type { Game } from "@/data/games";
+import { useI18n } from "@/lib/use-i18n";
 
 // La carte "À la une" : immobile, mais avec le même look que les cartes qui défilent
 export default function ALaUneGames({ game }: { game: Game }) {
+  const { t, link } = useI18n();
   return (
     <Link
-      href={`/games/${game.slug}`}
+      href={link(`/games/${game.slug}`)}
       className="panel bar relative flex flex-col justify-center gap-1.5 overflow-hidden px-4 py-5 transition duration-200 hover:border-accent/60 sm:gap-2 sm:px-6"
     >
       {/* Image du jeu à droite si elle existe, sinon grande lettre en contour */}
@@ -26,7 +30,7 @@ export default function ALaUneGames({ game }: { game: Game }) {
         </span>
       )}
 
-      <span className="pill-accent relative">À la une</span>
+      <span className="pill-accent relative">{t.common.featured}</span>
       <span className={`relative truncate text-lg font-bold sm:text-2xl ${game.image_url ? "max-w-[55%]" : ""}`}>
         {game.name}
       </span>
@@ -35,7 +39,7 @@ export default function ALaUneGames({ game }: { game: Game }) {
         {game.description}
       </span>
       <span className="btn relative mt-1 w-max">
-        {game.type === "navigateur" ? "Jouer →" : "Voir →"}
+        {game.type === "navigateur" ? `${t.common.play} →` : `${t.common.view} →`}
       </span>
     </Link>
   );
