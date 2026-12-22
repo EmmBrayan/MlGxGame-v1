@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import type { Game } from "@/data/games";
 import { searchGames } from "@/lib/search";
 import { useI18n } from "@/lib/use-i18n";
+import { genreLabel } from "@/lib/game-text";
 
 const MAX_RESULTS = 5; // nombre de jeux proposés dans la liste
 
 export default function SearchBar({ games }: { games: Game[] }) {
   const router = useRouter();
-  const { t, link } = useI18n();
+  const { locale, t, link } = useI18n();
   const boxRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState(""); // ce que la personne a tapé
   const [open, setOpen] = useState(false); // la liste est-elle visible ?
@@ -93,7 +94,7 @@ export default function SearchBar({ games }: { games: Game[] }) {
                 >
                   <span className="font-medium">{g.name}</span>
                   <span className="shrink-0 text-xs text-foreground/50">
-                    {g.genre}
+                    {genreLabel(g.genre, locale)}
                   </span>
                 </Link>
               </li>
