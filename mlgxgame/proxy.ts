@@ -9,7 +9,7 @@ const locales = ["fr", "en"];
 // (sans information, par exemple Google : français)
 function pickLocale(request: NextRequest): string {
   const header = request.headers.get("accept-language");
-  if (!header) return "fr";
+  if (!header) return "en";
   const first = header.split(",")[0]?.trim().slice(0, 2).toLowerCase();
   return first === "fr" ? "fr" : "en";
 }
