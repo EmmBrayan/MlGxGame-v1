@@ -16,7 +16,7 @@ export async function generateMetadata({
     description: t.meta.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: { fr: "/fr", en: "/en", "x-default": "/fr" }, // dit à Google : 2 langues
+      languages: { fr: "/fr", en: "/en", "x-default": "/en" }, // dit à Google : 2 langues
     },
     openGraph: { locale: locale === "fr" ? "fr_FR" : "en_US" },
   };
