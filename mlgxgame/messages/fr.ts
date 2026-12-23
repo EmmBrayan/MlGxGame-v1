@@ -73,6 +73,9 @@ const fr = {
     allPrices: "Tous les prix",
     noResult: "Aucun jeu ne correspond à ces filtres.",
     view: "Voir",
+    backHome: "Retour à l'accueil",
+    seeGames: "Voir les jeux",
+    updated: "Dernière mise à jour :",
   },
   meta: {
     title: "MLGxGame - jeux, templates et équipement gaming",
@@ -93,6 +96,39 @@ const fr = {
       "Sur PC ou Android Ios , gratuit ou payant : on t'envoie vers la boutique officielle.",
     pcGames: "games PC",
     androidGames: "games Android",
+  },
+  soon: {
+    templates: {
+      title: "Templates web",
+      metaTitle: "Templates - MLGxGame",
+      text: "Des modèles de sites prêts à l'emploi, pour lancer ton projet sans coder. Cette page arrive bientôt.",
+    },
+    shop: {
+      title: "Boutique",
+      metaTitle: "Boutique - MLGxGame",
+      text: "Du matériel gaming facile à trouver, tout ce dont tu as besoin. Cette page arrive bientôt.",
+    },
+    login: {
+      title: "Connexion",
+      metaTitle: "Connexion - MLGxGame",
+      text: "Les comptes arrivent bientôt. Tu pourras retrouver tes jeux préférés partout.",
+    },
+    signup: {
+      title: "Inscription",
+      metaTitle: "Inscription - MLGxGame",
+      text: "Les comptes arrivent bientôt. Reviens vite pour créer le tien.",
+    },
+    discussion: {
+      title: "Discussion",
+      metaTitle: "Discussion - MLGxGame",
+      text: "Un espace pour discuter entre joueurs. Cette page arrive bientôt.",
+    },
+  },
+  about: {
+    metaTitle: "À propos - MLGxGame",
+    metaDescription:
+      "MLGxGame sélectionne des jeux pour se divertir sainement, des templates web et du matériel gaming.",
+    title: "À propos de MLGxGame",
   },
   genres: {} as Record<string, string>, // le français est le texte d'origine
   pages: {
