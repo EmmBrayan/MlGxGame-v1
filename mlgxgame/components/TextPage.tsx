@@ -3,17 +3,18 @@ import type { ReactNode } from "react";
 type Props = {
   title: string;
   updated?: string;
+  updatedLabel?: string; // "Dernière mise à jour :" par défaut
   children: ReactNode;
 };
 
-export default function TextPage({ title, updated, children }: Props) {
+export default function TextPage({ title, updated, updatedLabel = "Dernière mise à jour :", children }: Props) {
   return (
     <main className="mx-auto w-full max-w-[1600px] px-4 py-6">
       <article className="mx-auto max-w-3xl">
         <h1 className="text-3xl font-bold text-foreground">{title}</h1>
         {updated && (
           <p className="mt-1 text-sm text-foreground/50">
-            Dernière mise à jour : {updated}
+            {updatedLabel} {updated}
           </p>
         )}
         {/* Les [&_h2]: appliquent un style aux balises à l'intérieur */}
