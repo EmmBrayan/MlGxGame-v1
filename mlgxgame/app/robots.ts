@@ -3,7 +3,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/recherche"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/fr/recherche", "/en/recherche"] },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
