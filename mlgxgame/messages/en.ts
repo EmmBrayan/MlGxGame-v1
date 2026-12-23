@@ -75,6 +75,9 @@ const en: Messages = {
     allPrices: "All prices",
     noResult: "No game matches these filters.",
     view: "View",
+    backHome: "Back to home",
+    seeGames: "See games",
+    updated: "Last updated:",
   },
   meta: {
     title: "MLGxGame - games, templates and gaming gear",
@@ -95,6 +98,39 @@ const en: Messages = {
       "On PC, Android or iOS, free or paid: we send you to the official store.",
     pcGames: "PC games",
     androidGames: "Android games",
+  },
+  soon: {
+    templates: {
+      title: "Web templates",
+      metaTitle: "Templates - MLGxGame",
+      text: "Ready-to-use website templates to launch your project without coding. This page is coming soon.",
+    },
+    shop: {
+      title: "Shop",
+      metaTitle: "Shop - MLGxGame",
+      text: "Gaming gear that's easy to find, everything you need. This page is coming soon.",
+    },
+    login: {
+      title: "Log in",
+      metaTitle: "Log in - MLGxGame",
+      text: "Accounts are coming soon. You'll find your favorite games everywhere.",
+    },
+    signup: {
+      title: "Sign up",
+      metaTitle: "Sign up - MLGxGame",
+      text: "Accounts are coming soon. Come back soon to create yours.",
+    },
+    discussion: {
+      title: "Chat",
+      metaTitle: "Chat - MLGxGame",
+      text: "A space for players to talk. This page is coming soon.",
+    },
+  },
+  about: {
+    metaTitle: "About - MLGxGame",
+    metaDescription:
+      "MLGxGame picks games for healthy fun, plus web templates and gaming gear.",
+    title: "About MLGxGame",
   },
   genres: {
     Aventure: "Adventure",
